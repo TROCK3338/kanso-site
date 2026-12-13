@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="Kanso — Focus without friction">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#05070A"/>
+      <stop offset="55%" stop-color="#000000"/>
+      <stop offset="100%" stop-color="#070C09"/>
+    </linearGradient>
+    <radialGradient id="sageGlow" cx="22%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#22C55E" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#4ADE80" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="indigoGlow" cx="88%" cy="18%" r="42%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pebbleGrad" x1="0.2" y1="0.1" x2="0.85" y2="0.95">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F141D"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#86EFAC"/>
+      <stop offset="100%" stop-color="#22C55E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect width="1280" height="400" rx="28" fill="url(#bgGrad)"/>
+  <rect width="1280" height="400" rx="28" fill="url(#sageGlow)"/>
+  <rect width="1280" height="400" rx="28" fill="url(#indigoGlow)"/>
+  <rect x="1" y="1" width="1278" height="398" rx="27" fill="none" stroke="#252B38" stroke-width="2"/>
+
+  <!-- Subtle Grid Dots -->
+  <g fill="#252B38" opacity="0.45">
+    <circle cx="1060" cy="70" r="2"/><circle cx="1100" cy="70" r="2"/><circle cx="1140" cy="70" r="2"/><circle cx="1180" cy="70" r="2"/>
+    <circle cx="1060" cy="110" r="2"/><circle cx="1100" cy="110" r="2"/><circle cx="1140" cy="110" r="2"/><circle cx="1180" cy="110" r="2"/>
+    <circle cx="1060" cy="150" r="2"/><circle cx="1100" cy="150" r="2"/><circle cx="1140" cy="150" r="2"/><circle cx="1180" cy="150" r="2"/>
+  </g>
+
+  <!-- Concentric Ripple & Moss Pebble Emblem -->
+  <g transform="translate(195, 200)">
+    <circle cx="0" cy="0" r="132" fill="none" stroke="#4ADE80" stroke-opacity="0.14" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="106" fill="none" stroke="#4ADE80" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="10 8"/>
+    <circle cx="0" cy="0" r="82" fill="#0B130E" stroke="#4ADE80" stroke-opacity="0.55" stroke-width="2"/>
+
+    <!-- Sprout Leaf -->
+    <path d="M 0 -46 C -4 -74, 24 -86, 36 -74 C 42 -62, 22 -44, 0 -46 Z" fill="url(#leafGrad)"/>
+    <path d="M 0 -46 L 0 -58" stroke="#4ADE80" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Smooth River Stone Pebble -->
+    <path d="M -52 10 C -54 -28, -28 -48, 4 -48 C 36 -48, 56 -24, 52 12 C 48 42, 24 54, -2 54 C -30 54, -50 38, -52 10 Z"
+          fill="url(#pebbleGrad)" stroke="#334155" stroke-width="2.5"/>
+    <!-- Calm Curved Eyes -->
+    <path d="M -24 -2 Q -16 -10 -8 -2" fill="none" stroke="#4ADE80" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 10 -2 Q 18 -10 26 -2" fill="none" stroke="#4ADE80" stroke-width="4" stroke-linecap="round"/>
+    <!-- Subtle Smile -->
+    <path d="M -7 14 Q 1 21 9 14" fill="none" stroke="#94A0B8" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Title & Tagline -->
+  <g transform="translate(375, 118)">
+    <rect x="0" y="-34" width="212" height="28" rx="14" fill="#121C16" stroke="#22C55E" stroke-opacity="0.45"/>
+    <circle cx="16" cy="-20" r="4.5" fill="#4ADE80"/>
+    <text x="28" y="-15" fill="#4ADE80" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">io.kanso.focus • v1.0.0</text>
+
+    <text x="0" y="48" fill="#F4F6FA" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="74" font-weight="800" letter-spacing="-2">KANSO</text>
+    <text x="268" y="44" fill="#94A0B8" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="30" font-weight="500">Focus without friction.</text>
+
+    <text x="0" y="94" fill="#CBD5E1" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="21" font-weight="400">
+      100% Free Regain Pro Alternative · Zero Ads · Zero Paywalls · Local-First
+    </text>
+    <text x="0" y="126" fill="#94A0B8" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" font-weight="400">
+      Reels &amp; Shorts Blocker · YouTube Study Mode · Strict Mode · 7-Ch DSP Audio · Phones &amp; 8"–11" Tablets
+    </text>
+
+    <!-- Bottom Pill Badges -->
+    <g transform="translate(0, 162)" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14" font-weight="600">
+      <rect x="0" y="0" width="166" height="36" rx="18" fill="#4ADE80"/>
+      <text x="83" y="23" text-anchor="middle" fill="#04210F">2.1 MB Universal APK</text>
+
+      <rect x="180" y="0" width="162" height="36" rx="18" fill="#12151C" stroke="#252B38"/>
+      <text x="261" y="23" text-anchor="middle" fill="#F4F6FA">Android 8.0 – 15+</text>
+
+      <rect x="356" y="0" width="142" height="36" rx="18" fill="#12151C" stroke="#252B38"/>
+      <text x="427" y="23" text-anchor="middle" fill="#F4F6FA">Apache-2.0 OSS</text>
+
+      <rect x="512" y="0" width="212" height="36" rx="18" fill="#12151C" stroke="#252B38"/>
+      <text x="618" y="23" text-anchor="middle" fill="#818CF8">kanso.amansinghal.life</text>
+    </g>
+  </g>
+</svg>

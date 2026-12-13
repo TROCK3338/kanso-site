@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" role="img" aria-label="Kanso UI Showcase across Phones and Student Tablets">
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#05070A"/>
+      <stop offset="100%" stop-color="#0A0D14"/>
+    </linearGradient>
+    <linearGradient id="ringSweep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="560" rx="28" fill="url(#canvasBg)" stroke="#252B38" stroke-width="2"/>
+
+  <!-- Section Caption -->
+  <text x="42" y="46" fill="#F4F6FA" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="700">Obsidian AMOLED Interface — Phones &amp; 8"–11" Student Tablets</text>
+  <text x="42" y="72" fill="#94A0B8" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14">Adaptive NavigationBar on phones · NavigationRail &amp; 2-pane Landscape Desk Mode on tablets</text>
+
+  <!-- PHONE 1: Home Dashboard -->
+  <g transform="translate(38, 102)">
+    <rect width="232" height="420" rx="30" fill="#000000" stroke="#2E3646" stroke-width="3"/>
+    <rect x="82" y="12" width="68" height="10" rx="5" fill="#1B202B"/>
+    <text x="20" y="50" fill="#F4F6FA" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Good evening</text>
+    <rect x="148" y="34" width="64" height="22" rx="11" fill="#121C16" stroke="#22C55E" stroke-opacity="0.5"/>
+    <text x="180" y="49" text-anchor="middle" fill="#4ADE80" font-family="system-ui, sans-serif" font-size="10" font-weight="600">6d Streak</text>
+
+    <!-- Exam Pill -->
+    <rect x="16" y="66" width="200" height="30" rx="12" fill="#12151C" stroke="#252B38"/>
+    <text x="28" y="85" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="11">42 days to JEE Main</text>
+
+    <!-- Balance Ring Card -->
+    <rect x="16" y="108" width="200" height="148" rx="18" fill="#12151C" stroke="#252B38"/>
+    <circle cx="72" cy="176" r="38" fill="none" stroke="#1B202B" stroke-width="9"/>
+    <circle cx="72" cy="176" r="38" fill="none" stroke="#4ADE80" stroke-width="9" stroke-dasharray="178 240" stroke-linecap="round" transform="rotate(-90 72 176)"/>
+    <text x="72" y="174" text-anchor="middle" fill="#F4F6FA" font-family="system-ui, sans-serif" font-size="14" font-weight="700">2h 15m</text>
+    <text x="72" y="189" text-anchor="middle" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="9">focused</text>
+    <text x="124" y="152" fill="#4ADE80" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Productive 74%</text>
+    <text x="124" y="174" fill="#F87171" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Reels Cut: 14</text>
+    <text x="124" y="196" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="11">Pickups: 18</text>
+    <rect x="28" y="226" width="176" height="20" rx="10" fill="#1B202B"/>
+    <text x="116" y="239" text-anchor="middle" fill="#F4F6FA" font-family="system-ui, sans-serif" font-size="10" font-weight="600">Shield Health: Active</text>
+
+    <!-- Quick Focus CTA -->
+    <rect x="16" y="268" width="200" height="62" rx="18" fill="#121C16" stroke="#22C55E" stroke-opacity="0.5"/>
+    <text x="30" y="293" fill="#F4F6FA" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Start 25m Pomodoro</text>
+    <text x="30" y="313" fill="#4ADE80" font-family="system-ui, sans-serif" font-size="10">Strict Lock · Pink Noise</text>
+
+    <!-- Reels Guard Card -->
+    <rect x="16" y="340" width="200" height="44" rx="14" fill="#12151C" stroke="#252B38"/>
+    <text x="30" y="366" fill="#F4F6FA" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Reels &amp; Shorts Guard</text>
+    <rect x="168" y="352" width="34" height="18" rx="9" fill="#4ADE80"/>
+    <circle cx="193" cy="361" r="6" fill="#04210F"/>
+    <text x="116" y="407" text-anchor="middle" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="11">Home Dashboard</text>
+  </g>
+
+  <!-- PHONE 2: Mindful Breathing Shield -->
+  <g transform="translate(296, 102)">
+    <rect width="232" height="420" rx="30" fill="#05070A" stroke="#2E3646" stroke-width="3"/>
+    <rect x="82" y="12" width="68" height="10" rx="5" fill="#1B202B"/>
+
+    <!-- Open Count Pill -->
+    <rect x="26" y="44" width="180" height="24" rx="12" fill="#1B202B"/>
+    <text x="116" y="60" text-anchor="middle" fill="#F87171" font-family="system-ui, sans-serif" font-size="10" font-weight="600">Open #11 today · 42m Instagram</text>
+
+    <!-- Breathing Halo + Komo -->
+    <circle cx="116" cy="176" r="68" fill="#22C55E" fill-opacity="0.08" stroke="#4ADE80" stroke-opacity="0.35" stroke-width="2"/>
+    <circle cx="116" cy="176" r="50" fill="#121C16" stroke="#4ADE80" stroke-width="2.5"/>
+    <path d="M 88 180 C 88 158, 144 158, 144 180 C 144 198, 88 198, 88 180 Z" fill="#1E293B" stroke="#4ADE80" stroke-width="1.5"/>
+    <path d="M 102 174 Q 107 169 112 174" fill="none" stroke="#4ADE80" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 120 174 Q 125 169 130 174" fill="none" stroke="#4ADE80" stroke-width="2.5" stroke-linecap="round"/>
+
+    <text x="116" y="268" text-anchor="middle" fill="#F4F6FA" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Take one calm breath</text>
+    <text x="116" y="288" text-anchor="middle" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="11">Protect your 6-day streak</text>
+
+    <!-- Primary Return CTA -->
+    <rect x="22" y="314" width="188" height="40" rx="20" fill="#4ADE80"/>
+    <text x="116" y="339" text-anchor="middle" fill="#04210F" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Return to Focus</text>
+
+    <!-- Ghost Delay CTA -->
+    <rect x="34" y="362" width="164" height="30" rx="15" fill="none" stroke="#252B38"/>
+    <text x="116" y="381" text-anchor="middle" fill="#5E6A82" font-family="system-ui, sans-serif" font-size="11">Unlock 5 min (4s...)</text>
+    <text x="116" y="407" text-anchor="middle" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="11">Mindful Pause (&lt;50ms)</text>
+  </g>
+
+  <!-- PHONE 3: Shield & YouTube Study Mode -->
+  <g transform="translate(554, 102)">
+    <rect width="232" height="420" rx="30" fill="#000000" stroke="#2E3646" stroke-width="3"/>
+    <rect x="82" y="12" width="68" height="10" rx="5" fill="#1B202B"/>
+    <text x="20" y="50" fill="#F4F6FA" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Shield Controls</text>
+
+    <!-- Strict Banner -->
+    <rect x="16" y="66" width="200" height="44" rx="14" fill="#1F1215" stroke="#F87171" stroke-opacity="0.5"/>
+    <text x="28" y="85" fill="#F87171" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Strict Mode Ready</text>
+    <text x="28" y="101" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="10">Settings + Uninstall Guard</text>
+
+    <!-- Short-Form Card -->
+    <rect x="16" y="122" width="200" height="122" rx="16" fill="#12151C" stroke="#252B38"/>
+    <text x="28" y="144" fill="#F4F6FA" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Short-Form Video Guard</text>
+    <text x="28" y="168" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11">YouTube Shorts</text>
+    <rect x="138" y="155" width="66" height="18" rx="9" fill="#4ADE80"/><text x="171" y="168" text-anchor="middle" fill="#04210F" font-family="system-ui, sans-serif" font-size="9" font-weight="700">BLOCK ALL</text>
+    <text x="28" y="196" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11">Instagram Reels</text>
+    <rect x="138" y="183" width="66" height="18" rx="9" fill="#818CF8"/><text x="171" y="196" text-anchor="middle" fill="#0A0C10" font-family="system-ui, sans-serif" font-size="9" font-weight="700">1ST CLIP</text>
+    <text x="28" y="224" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11">Snapchat / TikTok</text>
+    <rect x="138" y="211" width="66" height="18" rx="9" fill="#4ADE80"/><text x="171" y="224" text-anchor="middle" fill="#04210F" font-family="system-ui, sans-serif" font-size="9" font-weight="700">BLOCK ALL</text>
+
+    <!-- YouTube Study Mode -->
+    <rect x="16" y="256" width="200" height="68" rx="16" fill="#12151C" stroke="#252B38"/>
+    <text x="28" y="278" fill="#F4F6FA" font-family="system-ui, sans-serif" font-size="12" font-weight="700">YouTube Study Mode</text>
+    <text x="28" y="296" fill="#4ADE80" font-family="system-ui, sans-serif" font-size="10">Lectures OK · Home Feed Blocked</text>
+    <text x="28" y="312" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="10">Channels: PhysicsWallah, MIT OCW</text>
+
+    <!-- DNS Card -->
+    <rect x="16" y="334" width="200" height="50" rx="14" fill="#12151C" stroke="#252B38"/>
+    <text x="28" y="356" fill="#F4F6FA" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Local DNS Shield (TTL=0)</text>
+    <text x="28" y="373" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="10">MIT StevenBlack · Zero Remote VPN</text>
+    <text x="116" y="407" text-anchor="middle" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="11">Reels &amp; Study Shield</text>
+  </g>
+
+  <!-- TABLET (10" Student Tablet Landscape Desk Mode + DSP Mixer) -->
+  <g transform="translate(814, 120)">
+    <rect width="430" height="384" rx="26" fill="#000000" stroke="#334155" stroke-width="4"/>
+    <!-- Left NavigationRail -->
+    <rect x="10" y="10" width="54" height="364" rx="18" fill="#0A0C10"/>
+    <circle cx="37" cy="40" r="14" fill="#121C16" stroke="#4ADE80" stroke-width="1.5"/>
+    <rect x="19" y="106" width="36" height="28" rx="10" fill="#121C16"/>
+    <circle cx="37" cy="120" r="5" fill="#4ADE80"/>
+    <circle cx="37" cy="166" r="5" fill="#5E6A82"/>
+    <circle cx="37" cy="212" r="5" fill="#5E6A82"/>
+    <circle cx="37" cy="258" r="5" fill="#5E6A82"/>
+
+    <!-- Left Pane: Focus Ring -->
+    <g transform="translate(174, 178)">
+      <circle cx="0" cy="0" r="78" fill="none" stroke="#1B202B" stroke-width="12"/>
+      <circle cx="0" cy="0" r="78" fill="none" stroke="url(#ringSweep)" stroke-width="12" stroke-dasharray="365 490" stroke-linecap="round" transform="rotate(-90)"/>
+      <text x="0" y="6" text-anchor="middle" fill="#F4F6FA" font-family="ui-monospace, Menlo, monospace" font-size="34" font-weight="700">24:58</text>
+      <text x="0" y="30" text-anchor="middle" fill="#4ADE80" font-family="system-ui, sans-serif" font-size="11" font-weight="600">ORGANIC CHEM · STRICT</text>
+    </g>
+    <text x="174" y="294" text-anchor="middle" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="11">● ● ○ ○  Pomodoro Cycle 2/4</text>
+    <rect x="114" y="314" width="120" height="34" rx="17" fill="#4ADE80"/>
+    <text x="174" y="336" text-anchor="middle" fill="#04210F" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Desk Mode</text>
+
+    <!-- Right Pane: Procedural Soundscape Mixer -->
+    <rect x="274" y="26" width="140" height="332" rx="18" fill="#12151C" stroke="#252B38"/>
+    <text x="290" y="54" fill="#F4F6FA" font-family="system-ui, sans-serif" font-size="13" font-weight="700">DSP Soundscape</text>
+    <text x="290" y="72" fill="#4ADE80" font-family="system-ui, sans-serif" font-size="10">On-Device 44.1kHz</text>
+
+    <!-- Sliders -->
+    <text x="290" y="106" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11">Pink Noise</text>
+    <rect x="290" y="114" width="108" height="6" rx="3" fill="#1B202B"/><rect x="290" y="114" width="76" height="6" rx="3" fill="#4ADE80"/>
+
+    <text x="290" y="146" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11">40 Hz Binaural</text>
+    <rect x="290" y="154" width="108" height="6" rx="3" fill="#1B202B"/><rect x="290" y="154" width="54" height="6" rx="3" fill="#818CF8"/>
+
+    <text x="290" y="186" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11">Gentle Rain</text>
+    <rect x="290" y="194" width="108" height="6" rx="3" fill="#1B202B"/><rect x="290" y="194" width="64" height="6" rx="3" fill="#2DD4BF"/>
+
+    <text x="290" y="226" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11">Brown Noise</text>
+    <rect x="290" y="234" width="108" height="6" rx="3" fill="#1B202B"/><rect x="290" y="234" width="32" height="6" rx="3" fill="#FBBF24"/>
+
+    <text x="290" y="266" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11">Lo-Fi Drone</text>
+    <rect x="290" y="274" width="108" height="6" rx="3" fill="#1B202B"/><rect x="290" y="274" width="44" height="6" rx="3" fill="#4ADE80"/>
+
+    <rect x="290" y="306" width="108" height="32" rx="16" fill="#1B202B" stroke="#4ADE80" stroke-opacity="0.5"/>
+    <text x="344" y="326" text-anchor="middle" fill="#4ADE80" font-family="system-ui, sans-serif" font-size="11" font-weight="600">▶ Mix Playing</text>
+
+    <text x="215" y="405" text-anchor="middle" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="11">8"–11" Student Tablet (Landscape 2-Pane + Desk Mode)</text>
+  </g>
+</svg>

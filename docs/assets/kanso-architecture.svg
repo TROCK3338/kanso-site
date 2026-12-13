@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-label="Kanso Local-First Dual-Flavor Architecture">
+  <rect width="1280" height="420" rx="28" fill="#05070A" stroke="#252B38" stroke-width="2"/>
+  <text x="42" y="46" fill="#F4F6FA" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Local-First Android Architecture (Dual Flavor: direct + play)</text>
+  <text x="42" y="70" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="13">98% shared Kotlin/Compose core · Zero external telemetry · Zero ad/tracking SDKs</text>
+
+  <!-- Layer 1: Adaptive UI -->
+  <rect x="42" y="102" width="1196" height="68" rx="16" fill="#12151C" stroke="#252B38"/>
+  <text x="64" y="132" fill="#4ADE80" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Jetpack Compose Material 3 Adaptive UI (WindowSizeClass)</text>
+  <text x="64" y="154" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="12">Onboarding · Home · Focus + Desk Mode · Shield · Silent Rooms · Insights · Theme Studio (Phone NavigationBar / Tablet NavigationRail)</text>
+
+  <!-- Connector Arrows -->
+  <line x1="640" y1="170" x2="640" y2="196" stroke="#4ADE80" stroke-width="2"/>
+
+  <!-- Layer 2: LiveStateBus & Room -->
+  <rect x="42" y="196" width="1196" height="58" rx="16" fill="#121C16" stroke="#22C55E" stroke-opacity="0.45"/>
+  <text x="640" y="222" text-anchor="middle" fill="#F4F6FA" font-family="system-ui, sans-serif" font-size="14" font-weight="700">LiveStateBus (Reactive StateFlows)  +  Local Room SQLite DB &amp; DataStore Preferences</text>
+  <text x="640" y="242" text-anchor="middle" fill="#4ADE80" font-family="system-ui, sans-serif" font-size="12">Schedules · App Budgets · Strict Locks · JSON Backup · UsageStatsManager.queryEvents() Split-Screen Interval Merger</text>
+
+  <!-- Connectors to 4 Services -->
+  <line x1="185" y1="254" x2="185" y2="282" stroke="#252B38" stroke-width="2"/>
+  <line x1="488" y1="254" x2="488" y2="282" stroke="#252B38" stroke-width="2"/>
+  <line x1="792" y1="254" x2="792" y2="282" stroke="#252B38" stroke-width="2"/>
+  <line x1="1095" y1="254" x2="1095" y2="282" stroke="#252B38" stroke-width="2"/>
+
+  <!-- 4 Engine Cards -->
+  <rect x="42" y="282" width="286" height="106" rx="16" fill="#12151C" stroke="#252B38"/>
+  <text x="60" y="310" fill="#4ADE80" font-family="system-ui, sans-serif" font-size="14" font-weight="700">KansoAccessibilityService</text>
+  <text x="60" y="332" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">&lt;50ms App &amp; Reels/Shorts Guard</text>
+  <text x="60" y="352" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="11">YouTube &amp; Browser Study Modes</text>
+  <text x="60" y="370" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="11">Settings &amp; Split-Screen Strict Guard</text>
+
+  <rect x="345" y="282" width="286" height="106" rx="16" fill="#12151C" stroke="#252B38"/>
+  <text x="363" y="310" fill="#818CF8" font-family="system-ui, sans-serif" font-size="14" font-weight="700">FocusTimerService</text>
+  <text x="363" y="332" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Monotonic elapsedRealtime() Clock</text>
+  <text x="363" y="352" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="11">Pomodoro · Countdown · Stopwatch</text>
+  <text x="363" y="370" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="11">Auto-DND + Streak Tracking</text>
+
+  <rect x="649" y="282" width="286" height="106" rx="16" fill="#12151C" stroke="#252B38"/>
+  <text x="667" y="310" fill="#2DD4BF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">LocalDnsVpnService</text>
+  <text x="667" y="332" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">On-Device UDP/53 DNS Sinkhole</text>
+  <text x="667" y="352" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="11">MIT StevenBlack + TTL=0 Responses</text>
+  <text x="667" y="370" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="11">Zero Ad-Blocking (Play Compliant)</text>
+
+  <rect x="952" y="282" width="286" height="106" rx="16" fill="#12151C" stroke="#252B38"/>
+  <text x="970" y="310" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="14" font-weight="700">ProceduralSoundEngine</text>
+  <text x="970" y="332" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">7-Channel 44.1kHz PCM Synth</text>
+  <text x="970" y="352" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="11">White · Pink · Brown · Rain · Lo-Fi</text>
+  <text x="970" y="370" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="11">40Hz &amp; 10Hz Headphone Binaural</text>
+</svg>
