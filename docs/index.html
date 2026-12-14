@@ -5,13 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/og-icon-180.png">
   <link rel="canonical" href="https://kanso.amansinghal.life/">
+  <meta property="og:type" content="website">
   <meta property="og:title" content="Kanso — Block Distracting Apps & Reels. ₹0 Forever.">
   <meta property="og:description" content="Continuous focus without friction. Surgical Reels & Shorts blocker, Strict Mode, YouTube Study Mode, and 7-channel procedural audio for Android phones & student tablets.">
   <meta property="og:url" content="https://kanso.amansinghal.life/">
+  <meta property="og:image" content="https://kanso.amansinghal.life/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kanso — Block Distracting Apps & Reels. ₹0 Forever.">
+  <meta name="twitter:description" content="Continuous focus without friction. Surgical Reels & Shorts blocker, Strict Mode, YouTube Study Mode, and 7-channel procedural audio for Android phones & student tablets.">
+  <meta name="twitter:image" content="https://kanso.amansinghal.life/assets/og.png">
   <meta name="kanso-github-repo" content="TROCK3338/kanso-site">
   <title>Kanso — Focus Without Friction</title>
   <meta name="description" content="Kanso blocks Instagram Reels, YouTube Shorts, and distracting apps in under 50 ms. Designed for Android phones and 8&quot;-11&quot; student tablets — 100% free forever.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Kanso",
+    "operatingSystem": "Android 8.0+",
+    "applicationCategory": "ProductivityApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "downloadUrl": "https://kanso.amansinghal.life/download/"
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +51,7 @@
       --border-hi: rgba(255, 255, 255, 0.18);
       --text: #F5F7FA;
       --muted: #94A0B8;
-      --dim: #5F6B82;
+      --dim: #7D889E;
       --sage: #4ADE80;
       --sage-ink: #04210F;
       --coral: #F87171;
@@ -39,6 +64,10 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
     html, body {
       margin: 0;
       padding: 0;
@@ -230,16 +259,26 @@
     /* Editorial Headline Overlay Band (Top of 100vh stage) */
     .cinema-headlines {
       position: absolute;
-      top: 86px;
+      top: 68px;
       left: 20px;
       right: 20px;
       z-index: 20;
       text-align: center;
       pointer-events: none;
-      height: 118px;
+      min-height: 120px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
+    }
+    .hero-dl-row {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      pointer-events: auto;
+    }
+    .hero-dl-row .btn-primary {
+      padding: 9px 20px;
+      font-size: 0.88rem;
     }
     .act-title {
       position: absolute;
@@ -279,11 +318,11 @@
       z-index: 10;
       perspective: 1500px;
       width: 100%;
-      height: 520px;
+      height: clamp(340px, 50vh, 456px);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-top: 72px;
+      margin-top: 152px;
     }
 
     /* Concentric Emerald Shield Rings (Act 2 Explosion) */
@@ -343,9 +382,9 @@
     /* 3D Titanium Device Frame (Morphs Phone -> Exploded 3D -> 10" Tablet) */
     .hero-device {
       position: relative;
-      width: 256px;
-      height: 468px;
-      border-radius: 40px;
+      width: clamp(192px, 27vh, 248px);
+      height: clamp(346px, 49vh, 450px);
+      border-radius: 36px;
       transform-style: preserve-3d;
       background: linear-gradient(145deg, #2B3445 0%, #141923 50%, #222938 100%);
       padding: 6px;
@@ -508,16 +547,18 @@
     /* Bottom Action Bar inside Cinema (Scroll Cue -> Act 5 CTA) */
     .cinema-footer {
       position: absolute;
-      bottom: 26px;
+      bottom: 20px;
       left: 20px;
       right: 20px;
       z-index: 25;
+      min-height: 46px;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 12px;
+      justify-content: center;
     }
     .scroll-cue {
+      position: absolute;
+      bottom: 0;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -724,6 +765,30 @@
     .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
     .faq-a-inner { padding: 0 22px 18px; color: var(--muted); font-size: 0.91rem; line-height: 1.6; }
 
+    .trust-strip {
+      max-width: 900px;
+      margin: 22px auto 0;
+      padding: 16px 22px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    .trust-strip a {
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .trust-strip a:hover { color: var(--sage); }
+
     footer {
       border-top: 1px solid var(--border);
       padding: 36px 0 56px;
@@ -789,6 +854,40 @@
       background: #FFFFFF;
     }
     .qr-box svg { width: 100%; height: 100%; display: block; }
+    .dl-note {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    .dl-note-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .dl-steps {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .dl-fallback-link {
+      display: inline-block;
+      margin-top: 4px;
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .dl-fallback-link:hover { color: var(--text); }
   </style>
 </head>
 <body>
@@ -828,7 +927,7 @@
   <div class="act-rail visible" id="act-rail" aria-label="Scroll Story Acts">
     <button type="button" class="act-dot-btn active" data-act="0"><span class="lbl">The Noise</span><span class="dot"></span></button>
     <button type="button" class="act-dot-btn" data-act="1"><span class="lbl">Shield</span><span class="dot"></span></button>
-    <button type="button" class="act-dot-btn" data-act="2"><span class="lbl">3D Engine</span><span class="dot"></span></button>
+    <button type="button" class="act-dot-btn" data-act="2"><span class="lbl">How it works</span><span class="dot"></span></button>
     <button type="button" class="act-dot-btn" data-act="3"><span class="lbl">Tablet Mode</span><span class="dot"></span></button>
     <button type="button" class="act-dot-btn" data-act="4"><span class="lbl">₹0 Forever</span><span class="dot"></span></button>
   </div>
@@ -845,6 +944,12 @@
       <div class="act-title act-1-title" id="title-1">
         <div class="act-kicker" style="color:var(--coral);">01 &bull; The Endless Scroll</div>
         <h1>Your phone wasn&rsquo;t built <em>for focus.</em></h1>
+        <div class="hero-dl-row">
+          <a href="/download/" class="btn-primary" data-open-download>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download APK (Free)
+          </a>
+        </div>
       </div>
       <div class="act-title" id="title-2">
         <div class="act-kicker">02 &bull; Surgical Shield</div>
@@ -882,7 +987,7 @@
       <!-- Act 3 Exploded Architecture Callouts -->
       <div class="callout-box callout-1" id="callout-1">
         <div style="font-size:0.7rem;font-weight:700;color:var(--teal);letter-spacing:0.06em;">LAYER 1 &bull; ON-DEVICE ENGINE</div>
-        <div style="font-size:0.86rem;font-weight:700;margin-top:2px;">&lt;50 ms Accessibility + Local DNS</div>
+        <div style="font-size:0.86rem;font-weight:700;margin-top:2px;">Works in under 50 ms, on-device</div>
         <div style="font-size:0.76rem;color:var(--muted);">Detects Reels, Shorts &amp; sites locally. Zero cloud snooping.</div>
       </div>
       <div class="callout-box callout-2" id="callout-2">
@@ -892,7 +997,7 @@
       </div>
       <div class="callout-box callout-3" id="callout-3">
         <div style="font-size:0.7rem;font-weight:700;color:var(--amber);letter-spacing:0.06em;">LAYER 3 &bull; STRICT TIMER</div>
-        <div style="font-size:0.86rem;font-weight:700;margin-top:2px;">Auto-Resumes at 00:00</div>
+        <div style="font-size:0.86rem;font-weight:700;margin-top:2px;">Unlocks when your timer ends</div>
         <div style="font-size:0.76rem;color:var(--muted);">Tamper-proof while active, unlocks instantly when done.</div>
       </div>
 
@@ -946,8 +1051,8 @@
           <div class="layer-stack" id="layer-stack">
             <div class="layer-plane layer-1" id="layer-1">
               <div style="font-size:0.68rem;font-weight:700;color:var(--teal);">ON-DEVICE ENGINE</div>
-              <div style="font-size:0.9rem;font-weight:700;">&lt;50 ms Accessibility + DNS</div>
-              <div style="font-size:0.7rem;color:var(--muted);">TTL=0 &bull; Zero telemetry</div>
+              <div style="font-size:0.9rem;font-weight:700;">Works in under 50 ms, on-device</div>
+              <div style="font-size:0.7rem;color:var(--muted);">Nothing leaves your phone</div>
             </div>
             <div class="layer-plane layer-2" id="layer-2">
               <div style="font-size:0.68rem;font-weight:700;color:var(--sage);">SURGICAL FILTER</div>
@@ -957,7 +1062,7 @@
             <div class="layer-plane layer-3" id="layer-3">
               <div style="font-size:0.68rem;font-weight:700;color:var(--amber);">STRICT TIMER</div>
               <div class="tnum" style="font-size:1.3rem;font-weight:800;font-family:var(--mono);">01:14:22</div>
-              <div style="font-size:0.7rem;color:var(--muted);">Unlocks cleanly at 00:00</div>
+              <div style="font-size:0.7rem;color:var(--muted);">Unlocks when your timer ends</div>
             </div>
           </div>
 
@@ -979,7 +1084,7 @@
                 </div>
               </div>
               <div style="padding:14px;border-radius:18px;background:rgba(18,21,28,0.88);border:1px solid var(--border);display:flex;flex-direction:column;gap:9px;">
-                <div style="font-size:0.74rem;font-weight:700;color:var(--text);">7-Ch DSP Soundscape</div>
+                <div style="font-size:0.74rem;font-weight:700;color:var(--text);">Focus Sounds</div>
                 <div><div style="display:flex;justify-content:space-between;font-size:0.66rem;color:var(--muted);margin-bottom:3px;"><span>Pink Noise</span><span>70%</span></div><div style="height:5px;border-radius:999px;background:#1B202B;"><div style="width:70%;height:100%;border-radius:999px;background:var(--sage);"></div></div></div>
                 <div><div style="display:flex;justify-content:space-between;font-size:0.66rem;color:var(--muted);margin-bottom:3px;"><span>40 Hz Binaural</span><span>55%</span></div><div style="height:5px;border-radius:999px;background:#1B202B;"><div style="width:55%;height:100%;border-radius:999px;background:var(--indigo);"></div></div></div>
                 <div><div style="display:flex;justify-content:space-between;font-size:0.66rem;color:var(--muted);margin-bottom:3px;"><span>Gentle Rain</span><span>45%</span></div><div style="height:5px;border-radius:999px;background:#1B202B;"><div style="width:45%;height:100%;border-radius:999px;background:var(--teal);"></div></div></div>
@@ -987,7 +1092,7 @@
             </div>
             <div style="display:flex;justify-content:space-between;font-size:0.68rem;color:var(--dim);">
               <span>Apps auto-blocked while active</span>
-              <span>Resumes at 00:00</span>
+              <span>Unlocks when your timer ends</span>
             </div>
           </div>
 
@@ -1019,15 +1124,15 @@
       <div class="specs-grid">
         <div class="spec-box reveal-up">
           <div class="spec-val tnum">&lt;50 ms</div>
-          <div class="spec-lbl">Push-based Reels &amp; app interception</div>
+          <div class="spec-lbl">To catch a Reel or blocked app</div>
         </div>
         <div class="spec-box reveal-up">
           <div class="spec-val tnum">2.1 MB</div>
           <div class="spec-lbl">Universal APK for Android 8.0&ndash;15+</div>
         </div>
         <div class="spec-box reveal-up">
-          <div class="spec-val tnum">7-Ch</div>
-          <div class="spec-lbl">Real-time on-device DSP soundscapes</div>
+          <div class="spec-val tnum">7</div>
+          <div class="spec-lbl">Focus sounds generated on your phone</div>
         </div>
         <div class="spec-box reveal-up">
           <div class="spec-val tnum">₹0</div>
@@ -1042,7 +1147,7 @@
     <div class="wrap">
       <div class="section-head">
         <span class="tag">Built Like A Flagship</span>
-        <h2>Every Regain Pro feature, unlocked</h2>
+        <h2>Every Pro feature, unlocked</h2>
         <p>Designed to protect your attention without slowing down your phone or nagging you for a credit card.</p>
       </div>
       <div class="feature-grid">
@@ -1053,8 +1158,8 @@
         </div>
         <div class="f-card reveal-up">
           <span class="f-tag">Timer Lock</span>
-          <h3>Blocks Now, Resumes at 00:00</h3>
-          <p>Starting a Pomodoro or Countdown locks distracting apps automatically and restores full access the millisecond your timer completes.</p>
+          <h3>Locks when you start, unlocks when you finish</h3>
+          <p>Starting a Pomodoro or Countdown locks distracting apps automatically and restores full access the moment your timer completes.</p>
         </div>
         <div class="f-card reveal-up">
           <span class="f-tag">Learning Mode</span>
@@ -1064,17 +1169,17 @@
         <div class="f-card reveal-up">
           <span class="f-tag">Student Tablets</span>
           <h3>8"&ndash;11" Tablet Adaptive UI</h3>
-          <p>Switches cleanly from phone bottom tabs to tablet NavigationRail, 2-pane landscape Desk Mode, and split-screen accurate screen time.</p>
+          <p>Switches cleanly from phone bottom tabs to a tablet layout with side navigation, a two-pane landscape Desk Mode, and screen time that stays accurate in split-screen.</p>
         </div>
         <div class="f-card reveal-up">
           <span class="f-tag">Zero Audio Bloat</span>
           <h3>Procedural Focus Sound</h3>
-          <p>Synthesizes White, Pink, and Brown noise, Gentle Rain, Lo-Fi Drone, and 40 Hz Binaural Beats on-device at 44.1 kHz with zero downloads.</p>
+          <p>Synthesizes White, Pink, and Brown noise, Gentle Rain, Lo-Fi Drone, and 40 Hz Binaural Beats right on your device, with nothing to download.</p>
         </div>
         <div class="f-card reveal-up">
           <span class="f-tag">Local DNS Shield</span>
           <h3>Website &amp; Adult Blocker</h3>
-          <p>On-device UDP/53 DNS filter blocks adult and distraction sites across browsers with zero remote VPN servers and zero ad-network clutter.</p>
+          <p>An on-device filter blocks adult and distraction sites across browsers with zero remote VPN servers and zero ad-network clutter.</p>
         </div>
       </div>
     </div>
@@ -1109,6 +1214,11 @@
           </ul>
         </div>
       </div>
+      <div class="trust-strip" role="note">
+        <span>No account. No ads. No tracking SDKs.</span>
+        <a href="https://github.com/TROCK3338/kanso-site/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener">Verify your download (SHA-256)</a>
+        <span>Made in India by an independent developer.</span>
+      </div>
     </div>
   </section>
 
@@ -1121,16 +1231,32 @@
       </div>
       <div class="faq-list">
         <div class="faq-item">
-          <button type="button" class="faq-q"><span>Is Kanso really 100% free with no hidden trial?</span><span class="faq-plus">+</span></button>
-          <div class="faq-a"><div class="faq-a-inner">Yes. Every feature &mdash; Reels &amp; Shorts blocking, Strict Mode, YouTube Study Mode, unlimited schedules, procedural focus audio, AMOLED themes, and insights &mdash; is free with zero ads, zero subscriptions, and no account required.</div></div>
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-1"><span>Is Kanso really 100% free with no hidden trial?</span><span class="faq-plus">+</span></button>
+          <div class="faq-a" id="faq-a-1"><div class="faq-a-inner">Yes. Every feature &mdash; Reels &amp; Shorts blocking, Strict Mode, YouTube Study Mode, unlimited schedules, procedural focus audio, AMOLED themes, and insights &mdash; is free with zero ads, zero subscriptions, and no account required.</div></div>
         </div>
         <div class="faq-item">
-          <button type="button" class="faq-q"><span>Why does Android 13&ndash;15 show &ldquo;Restricted setting&rdquo; on direct APK installs?</span><span class="faq-plus">+</span></button>
-          <div class="faq-a"><div class="faq-a-inner">Android protects Accessibility toggles on browser-downloaded APKs. Tap <b>OK</b> on the popup &rarr; open <b>App Info &rarr; (&vellip;) &rarr; Allow restricted settings</b> &rarr; turn Accessibility ON. Once Kanso launches on the Google Play Store, this extra step disappears automatically.</div></div>
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-2"><span>Why does Android 13&ndash;15 show &ldquo;Restricted setting&rdquo; on direct APK installs?</span><span class="faq-plus">+</span></button>
+          <div class="faq-a" id="faq-a-2"><div class="faq-a-inner">Android protects Accessibility toggles on browser-downloaded APKs. Tap <b>OK</b> on the popup &rarr; open <b>App Info &rarr; (&vellip;) &rarr; Allow restricted settings</b> &rarr; turn Accessibility ON. Once Kanso launches on the Google Play Store, this extra step disappears automatically.</div></div>
         </div>
         <div class="faq-item">
-          <button type="button" class="faq-q"><span>Does Kanso read my messages, passwords, or browsing history?</span><span class="faq-plus">+</span></button>
-          <div class="faq-a"><div class="faq-a-inner">Never. Detection happens 100% locally on your device solely to intercept blocked apps or short-form feeds. Zero ad SDKs, zero analytics, zero cloud data collection.</div></div>
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-3"><span>Does Kanso read my messages, passwords, or browsing history?</span><span class="faq-plus">+</span></button>
+          <div class="faq-a" id="faq-a-3"><div class="faq-a-inner">Never. Detection happens 100% locally on your device solely to intercept blocked apps or short-form feeds. Zero ad SDKs, zero analytics, zero cloud data collection.</div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-4"><span>Why isn&rsquo;t Kanso on the Play Store yet?</span><span class="faq-plus">+</span></button>
+          <div class="faq-a" id="faq-a-4"><div class="faq-a-inner">A Play Store release is planned; until then the APK is signed and published on GitHub with SHA-256 checksums.</div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-5"><span>Which apps does it block short videos in?</span><span class="faq-plus">+</span></button>
+          <div class="faq-a" id="faq-a-5"><div class="faq-a-inner">Instagram Reels, YouTube Shorts, TikTok, Snapchat Spotlight, Facebook Reels. DMs and search keep working.</div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-6"><span>Will it drain my battery?</span><span class="faq-plus">+</span></button>
+          <div class="faq-a" id="faq-a-6"><div class="faq-a-inner">It reacts only when an app changes screen, and nothing runs in the background when you&rsquo;re not in a focus session or using Web Shield.</div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-7"><span>How do I check the APK is genuine?</span><span class="faq-plus">+</span></button>
+          <div class="faq-a" id="faq-a-7"><div class="faq-a-inner">Compare the file&rsquo;s SHA-256 with <code>SHA256SUMS.txt</code> on the release page.</div></div>
         </div>
       </div>
     </div>
@@ -1156,10 +1282,23 @@
       <p style="margin:0 0 16px;color:var(--muted);font-size:0.88rem;">
         Universal APK for Android 8.0&ndash;15+ phones &amp; student tablets &bull; <span id="dl-ver" class="tnum" style="color:var(--text);font-weight:600;">v1.0.1 (2.1 MB)</span>
       </p>
-      <a id="modal-apk-btn" href="https://github.com/TROCK3338/kanso-site/releases/latest/download/kanso-direct-universal-release.apk" class="btn-primary" style="width:100%;justify-content:center;">Download APK Now</a>
-      <div class="qr-box" id="modal-qr-box" aria-label="QR Code to download Kanso"></div>
-      <p style="margin:0 0 14px;text-align:center;color:var(--dim);font-size:0.78rem;">Scan with your phone or student tablet camera</p>
-      <a id="modal-obt-btn" href="https://github.com/ImranR98/Obtainium" target="_blank" rel="noopener" class="btn-ghost" style="width:100%;justify-content:center;font-size:0.84rem;padding:11px;">Auto-Update via Obtainium &rarr;</a>
+      <div id="dl-android-view" hidden>
+        <a id="modal-apk-btn" href="https://github.com/TROCK3338/kanso-site/releases/latest/download/kanso-direct-universal-release.apk" class="btn-primary" style="width:100%;justify-content:center;">Download APK</a>
+        <div class="dl-note">
+          <div class="dl-note-title">Installing from outside the Play Store</div>
+          <ol class="dl-steps">
+            <li>Chrome may warn about APK files &mdash; tap <em>Download anyway</em>.</li>
+            <li>Allow your browser to install apps when asked.</li>
+            <li>On Android 13+, enable Accessibility via App info &rarr; &#8942; &rarr; <em>Allow restricted settings</em>.</li>
+          </ol>
+        </div>
+      </div>
+      <div id="dl-desktop-view" style="text-align:center;">
+        <div class="qr-box" id="modal-qr-box" role="img" aria-label="QR Code to download Kanso"></div>
+        <p style="margin:0 0 10px;text-align:center;color:var(--dim);font-size:0.82rem;">Scan with your Android phone or tablet</p>
+        <a id="modal-apk-fallback" href="https://github.com/TROCK3338/kanso-site/releases/latest/download/kanso-direct-universal-release.apk" class="dl-fallback-link">Download the APK file instead</a>
+      </div>
+      <a id="modal-obt-btn" href="https://github.com/ImranR98/Obtainium" target="_blank" rel="noopener" class="btn-ghost" hidden style="width:100%;justify-content:center;font-size:0.84rem;padding:11px;margin-top:12px;">Auto-Update via Obtainium &rarr;</a>
     </div>
   </div>
 
@@ -1170,511 +1309,16 @@
       <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;color:var(--sage);text-transform:uppercase;">Local-First Privacy</div>
       <h3 id="priv-title" style="margin:6px 0 12px;font-size:1.45rem;font-weight:800;">Kanso Privacy Policy</h3>
       <div style="color:var(--muted);font-size:0.9rem;display:flex;flex-direction:column;gap:11px;">
-        <p style="margin:0;"><b style="color:var(--text);">Zero Data Collection:</b> All screen-time stats, schedules, and rules stay 100% locally in your device&rsquo;s SQLite/DataStore storage.</p>
+        <p style="margin:0;"><b style="color:var(--text);">Zero Data Collection:</b> All screen-time stats, schedules, and rules stay 100% locally in your device&rsquo;s on-device storage.</p>
         <p style="margin:0;"><b style="color:var(--text);">Accessibility Service:</b> Used exclusively on-device to detect blocked apps, distracting URLs, or Reels/Shorts feeds. Kanso never reads passwords, messages, or keystrokes.</p>
-        <p style="margin:0;"><b style="color:var(--text);">Local DNS Shield:</b> Optional VPN interface runs strictly on-device with zero remote servers and zero ad-blocking.</p>
+        <p style="margin:0;"><b style="color:var(--text);">Local DNS Shield:</b> Optional VPN interface runs strictly on-device with zero remote servers and zero logging.</p>
       </div>
     </div>
   </div>
 
-  <!-- GSAP, ScrollTrigger & Lenis Smooth Scroll -->
+  <!-- GSAP & ScrollTrigger -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-
-  <script>
-    (function () {
-      'use strict';
-
-      // -----------------------------------------------------------------------
-      // 1. Live Ticking Tablet Desk Timer
-      // -----------------------------------------------------------------------
-      var secsLeft = 24 * 60 + 58;
-      var tabletTimerEl = document.getElementById('tablet-live-timer');
-      setInterval(function () {
-        secsLeft = secsLeft > 1 ? secsLeft - 1 : 25 * 60;
-        var m = String(Math.floor(secsLeft / 60)).padStart(2, '0');
-        var s = String(secsLeft % 60).padStart(2, '0');
-        if (tabletTimerEl) tabletTimerEl.textContent = m + ':' + s;
-      }, 1000);
-
-      // -----------------------------------------------------------------------
-      // 2. Ambient Canvas (Particles -> Flowing Calm Sine Waves across Acts)
-      // -----------------------------------------------------------------------
-      var cinemaProgress = 0;
-      var canvas = document.getElementById('cinema-canvas');
-      var ctx = canvas ? canvas.getContext('2d') : null;
-      var particles = [];
-      for (var p = 0; p < 36; p++) {
-        particles.push({
-          x: Math.random(),
-          y: Math.random(),
-          vx: (Math.random() - 0.5) * 0.00045,
-          vy: (Math.random() - 0.5) * 0.00045,
-          r: 1 + Math.random() * 1.8
-        });
-      }
-
-      function resizeCanvas() {
-        if (!canvas) return;
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = window.innerWidth * dpr;
-        canvas.height = window.innerHeight * dpr;
-        if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-      resizeCanvas();
-      window.addEventListener('resize', resizeCanvas);
-
-      var phase = 0;
-      function drawBackdrop() {
-        if (ctx && canvas) {
-          var w = window.innerWidth;
-          var h = window.innerHeight;
-          ctx.clearRect(0, 0, w, h);
-
-          // Particle intensity fades as focus arrives, waves emerge in Acts 4 & 5
-          var noiseAlpha = Math.max(0.06, 0.34 - cinemaProgress * 0.25);
-          var isCalm = cinemaProgress > 0.22;
-          ctx.fillStyle = isCalm ? 'rgba(74, 222, 128, ' + noiseAlpha + ')' : 'rgba(248, 113, 113, ' + noiseAlpha + ')';
-          for (var i = 0; i < particles.length; i++) {
-            var pt = particles[i];
-            pt.x = (pt.x + pt.vx + 1) % 1;
-            pt.y = (pt.y + pt.vy + 1) % 1;
-            ctx.beginPath();
-            ctx.arc(pt.x * w, pt.y * h, pt.r, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-          if (cinemaProgress > 0.55) {
-            var waveAlpha = Math.min(0.28, (cinemaProgress - 0.55) * 0.7);
-            for (var wave = 0; wave < 3; wave++) {
-              ctx.beginPath();
-              ctx.strokeStyle = wave === 0
-                ? 'rgba(74, 222, 128, ' + waveAlpha + ')'
-                : (wave === 1 ? 'rgba(129, 140, 248, ' + (waveAlpha * 0.85) + ')' : 'rgba(45, 212, 191, ' + (waveAlpha * 0.7) + ')');
-              ctx.lineWidth = 1.5;
-              for (var x = 0; x <= w; x += 14) {
-                var yOff = Math.sin(x * 0.006 + phase + wave * 1.4) * (24 + wave * 12) +
-                  Math.cos(x * 0.011 - phase * 0.7) * 10;
-                var py = h * 0.62 + yOff;
-                if (x === 0) ctx.moveTo(x, py);
-                else ctx.lineTo(x, py);
-              }
-              ctx.stroke();
-            }
-          }
-          phase += 0.018;
-        }
-        requestAnimationFrame(drawBackdrop);
-      }
-      requestAnimationFrame(drawBackdrop);
-
-      // -----------------------------------------------------------------------
-      // 3. Real-Time Web Audio Pink Noise Preview
-      // -----------------------------------------------------------------------
-      var audioCtx = null, audioNode = null, audioGain = null, isPlaying = false;
-      function toggleAudio() {
-        if (isPlaying) {
-          if (audioNode) { try { audioNode.stop(); } catch (_) {} audioNode = null; }
-          isPlaying = false;
-          syncAudioUi();
-          return;
-        }
-        try {
-          var AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return;
-          if (!audioCtx) audioCtx = new AC();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-          var len = 2 * audioCtx.sampleRate;
-          var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-          var out = buf.getChannelData(0);
-          var b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-          for (var i = 0; i < len; i++) {
-            var w = Math.random() * 2 - 1;
-            b0 = 0.99886 * b0 + w * 0.0555179;
-            b1 = 0.99332 * b1 + w * 0.0750759;
-            b2 = 0.96900 * b2 + w * 0.1538520;
-            b3 = 0.86650 * b3 + w * 0.3104856;
-            b4 = 0.55000 * b4 + w * 0.5329522;
-            b5 = -0.7616 * b5 - w * 0.0168980;
-            out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.045;
-            b6 = w * 0.115926;
-          }
-          audioNode = audioCtx.createBufferSource();
-          audioNode.buffer = buf;
-          audioNode.loop = true;
-          audioGain = audioCtx.createGain();
-          audioGain.gain.setValueAtTime(0.01, audioCtx.currentTime);
-          audioGain.gain.exponentialRampToValueAtTime(0.6, audioCtx.currentTime + 0.45);
-          audioNode.connect(audioGain);
-          audioGain.connect(audioCtx.destination);
-          audioNode.start();
-          isPlaying = true;
-          syncAudioUi();
-        } catch (_) {}
-      }
-
-      function syncAudioUi() {
-        var navBtn = document.getElementById('nav-audio-btn');
-        var navDot = document.getElementById('nav-audio-dot');
-        var cinBtn = document.getElementById('cinema-audio-btn');
-        if (navBtn) navBtn.classList.toggle('playing', isPlaying);
-        if (navDot) navDot.innerHTML = isPlaying ? '&#10074;&#10074;' : '&#9654;';
-        if (cinBtn) cinBtn.innerHTML = isPlaying ? '&#10074;&#10074; Pause Pink Noise' : '&#9654; Preview Pink Noise';
-      }
-
-      var navAudioBtn = document.getElementById('nav-audio-btn');
-      var cinAudioBtn = document.getElementById('cinema-audio-btn');
-      if (navAudioBtn) navAudioBtn.addEventListener('click', toggleAudio);
-      if (cinAudioBtn) cinAudioBtn.addEventListener('click', toggleAudio);
-
-      // -----------------------------------------------------------------------
-      // 4. Lenis + GSAP ScrollTrigger 5-Act Continuous Cinema
-      // -----------------------------------------------------------------------
-      var lenis = null;
-      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var actDots = Array.prototype.slice.call(document.querySelectorAll('.act-dot-btn'));
-
-      function updateActRail(progress) {
-        var idx = Math.min(4, Math.max(0, Math.floor(progress * 5)));
-        actDots.forEach(function (dot, i) { dot.classList.toggle('active', i === idx); });
-      }
-
-      if (window.gsap && window.ScrollTrigger && !prefersReduced) {
-        gsap.registerPlugin(ScrollTrigger);
-
-        if (window.Lenis) {
-          lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-          lenis.on('scroll', ScrollTrigger.update);
-          gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
-          gsap.ticker.lagSmoothing(0);
-        }
-
-        var isCompact = window.innerWidth < 680;
-        var tabletW = isCompact ? Math.min(344, window.innerWidth - 28) : 500;
-        var tabletH = isCompact ? 236 : 318;
-        var z1 = isCompact ? 28 : 48;
-        var z2 = isCompact ? 56 : 98;
-        var z3 = isCompact ? 86 : 150;
-
-        var tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: '#cinema-stage',
-            start: 'top top',
-            end: '+=4600',
-            pin: true,
-            scrub: 0.85,
-            onUpdate: function (self) {
-              cinemaProgress = self.progress;
-              updateActRail(self.progress);
-              var act5El = document.getElementById('act5-cta');
-              if (act5El) act5El.classList.toggle('interactive', self.progress > 0.82);
-            },
-            onLeave: function () {
-              var rail = document.getElementById('act-rail');
-              if (rail) rail.classList.remove('visible');
-            },
-            onEnterBack: function () {
-              var rail = document.getElementById('act-rail');
-              if (rail) rail.classList.add('visible');
-            }
-          }
-        });
-
-        // ACT 1 -> ACT 2 (0.0 -> 2.2): Chaos Blasts Out, Emerald Shield Wipes Over Feed
-        tl.to('#scroll-cue', { opacity: 0, y: 12, duration: 0.4 }, 0)
-          .to('#title-1', { opacity: 0, y: -24, duration: 0.6 }, 0.6)
-          .to('#title-2', { opacity: 1, y: 0, duration: 0.7 }, 1.0)
-          .to('#cinema-aura', { background: 'radial-gradient(circle, rgba(74, 222, 128, 0.24) 0%, rgba(0, 0, 0, 0) 68%)', duration: 1.0 }, 0.8)
-          .to('#chaos-1', { x: -460, y: -260, rotation: -32, scale: 0.6, opacity: 0, duration: 1.3 }, 0.4)
-          .to('#chaos-2', { x: 460, y: -240, rotation: 28, scale: 0.6, opacity: 0, duration: 1.3 }, 0.4)
-          .to('#chaos-3', { x: -520, y: 20, rotation: 22, scale: 0.55, opacity: 0, duration: 1.3 }, 0.45)
-          .to('#chaos-4', { x: 520, y: 40, rotation: -24, scale: 0.55, opacity: 0, duration: 1.3 }, 0.45)
-          .to('#chaos-5', { x: -420, y: 280, rotation: -25, scale: 0.6, opacity: 0, duration: 1.3 }, 0.5)
-          .to('#chaos-6', { x: 430, y: 270, rotation: 30, scale: 0.6, opacity: 0, duration: 1.3 }, 0.5)
-          .to('#ring-1', { scale: 2.3, opacity: 0.85, duration: 0.7 }, 0.7)
-          .to('#ring-1', { scale: 3.6, opacity: 0, duration: 0.8 }, 1.4)
-          .to('#ring-2', { scale: 2.0, opacity: 0.7, duration: 0.7 }, 0.9)
-          .to('#ring-2', { scale: 3.1, opacity: 0, duration: 0.8 }, 1.6)
-          .to('#ring-3', { scale: 1.7, opacity: 0.6, duration: 0.7 }, 1.1)
-          .to('#ring-3', { scale: 2.6, opacity: 0, duration: 0.8 }, 1.8)
-          .to('#screen-shield', { clipPath: 'circle(125% at 50% 50%)', duration: 1.2, ease: 'power2.inOut' }, 0.85);
-
-        // ACT 3 (2.4 -> 4.6): 3D Isometric Tilt & Exploded Architecture Layers
-        tl.to('#title-2', { opacity: 0, y: -24, duration: 0.5 }, 2.3)
-          .to('#title-3', { opacity: 1, y: 0, duration: 0.6 }, 2.65)
-          .to('#cinema-aura', { background: 'radial-gradient(circle, rgba(45, 212, 191, 0.22) 0%, rgba(0, 0, 0, 0) 68%)', duration: 0.8 }, 2.5)
-          .to('#hero-device', {
-            rotateY: isCompact ? -18 : -28,
-            rotateX: 15,
-            rotateZ: -4,
-            x: isCompact ? -10 : -110,
-            scale: 0.92,
-            duration: 1.1,
-            ease: 'power2.inOut'
-          }, 2.4)
-          .to('#layer-stack', { opacity: 1, duration: 0.35 }, 2.75)
-          .to('#layer-1', { z: z1, duration: 1.0, ease: 'power2.out' }, 2.8)
-          .to('#layer-2', { z: z2, duration: 1.0, ease: 'power2.out' }, 2.95)
-          .to('#layer-3', { z: z3, duration: 1.0, ease: 'power2.out' }, 3.1)
-          .to('#callout-1', { opacity: 1, x: -12, duration: 0.55 }, 3.15)
-          .to('#callout-2', { opacity: 1, x: -12, duration: 0.55 }, 3.35)
-          .to('#callout-3', { opacity: 1, x: -12, duration: 0.55 }, 3.55);
-
-        // ACT 4 (4.8 -> 7.0): Layers Collapse & Phone Morphs Into 10" Landscape Student Tablet
-        tl.to(['#callout-1', '#callout-2', '#callout-3'], { opacity: 0, x: 14, duration: 0.45 }, 4.75)
-          .to(['#layer-1', '#layer-2', '#layer-3'], { z: 0, duration: 0.65 }, 4.8)
-          .to('#layer-stack', { opacity: 0, duration: 0.4 }, 5.05)
-          .to('#title-3', { opacity: 0, y: -24, duration: 0.5 }, 4.9)
-          .to('#title-4', { opacity: 1, y: 0, duration: 0.65 }, 5.3)
-          .to('#cinema-aura', { background: 'radial-gradient(circle, rgba(129, 140, 248, 0.24) 0%, rgba(0, 0, 0, 0) 68%)', duration: 1.0 }, 5.2)
-          .to('#hero-device', {
-            rotateY: 0,
-            rotateX: 0,
-            rotateZ: 0,
-            x: 0,
-            scale: 1,
-            width: tabletW,
-            height: tabletH,
-            borderRadius: 28,
-            duration: 1.3,
-            ease: 'power3.inOut'
-          }, 5.1)
-          .to('#device-inner', { borderRadius: 22, duration: 1.3 }, 5.1)
-          .to('#dynamic-island', { opacity: 0, duration: 0.4 }, 5.1)
-          .to('#screen-tablet', { opacity: 1, duration: 0.85 }, 5.6);
-
-        // ACT 5 (7.4 -> 9.2): Everything Pro. ₹0 Forever + Final Interactive CTA
-        tl.to('#title-4', { opacity: 0, y: -24, duration: 0.5 }, 7.3)
-          .to('#title-5', { opacity: 1, y: 0, duration: 0.7 }, 7.65)
-          .to('#cinema-aura', { background: 'radial-gradient(circle, rgba(74, 222, 128, 0.26) 0%, rgba(129, 140, 248, 0.1) 50%, rgba(0, 0, 0, 0) 72%)', duration: 0.9 }, 7.6)
-          .to('#hero-device', { scale: 0.94, y: -12, duration: 0.9 }, 7.6)
-          .to('#act5-cta', { opacity: 1, y: 0, duration: 0.7 }, 7.85);
-
-        // Clickable Act Scrubber Dots
-        var st = tl.scrollTrigger;
-        var actTargets = [0.02, 0.26, 0.48, 0.70, 0.94];
-        actDots.forEach(function (dot, idx) {
-          dot.addEventListener('click', function () {
-            if (!st) return;
-            var y = st.start + (st.end - st.start) * actTargets[idx];
-            if (lenis) lenis.scrollTo(y);
-            else window.scrollTo({ top: y, behavior: 'smooth' });
-          });
-        });
-
-        // Below-cinema reveals
-        gsap.utils.toArray('.reveal-up').forEach(function (el) {
-          gsap.from(el, {
-            y: 28,
-            opacity: 0,
-            duration: 0.7,
-            ease: 'power2.out',
-            scrollTrigger: { trigger: el, start: 'top 86%', once: true }
-          });
-        });
-      }
-
-      // -----------------------------------------------------------------------
-      // 5. FAQ Accordion
-      // -----------------------------------------------------------------------
-      document.querySelectorAll('.faq-item').forEach(function (item) {
-        var btn = item.querySelector('.faq-q');
-        var body = item.querySelector('.faq-a');
-        if (!btn || !body) return;
-        btn.addEventListener('click', function () {
-          var isOpen = item.classList.contains('open');
-          document.querySelectorAll('.faq-item.open').forEach(function (o) {
-            o.classList.remove('open');
-            var b = o.querySelector('.faq-a');
-            if (b) b.style.maxHeight = null;
-          });
-          if (!isOpen) {
-            item.classList.add('open');
-            body.style.maxHeight = body.scrollHeight + 'px';
-          }
-        });
-      });
-
-      // -----------------------------------------------------------------------
-      // 6. Pure-JS Offline QR Generator (EC Level M)
-      // -----------------------------------------------------------------------
-      var QRGen = (function () {
-        var EXP = new Uint8Array(512), LOG = new Uint8Array(256);
-        (function () {
-          var x = 1;
-          for (var i = 0; i < 255; i++) {
-            EXP[i] = x; EXP[i + 255] = x; LOG[x] = i;
-            x <<= 1; if (x & 0x100) x ^= 0x11d;
-          }
-        })();
-        function gfMul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
-        function rsGen(len) {
-          var p = [1];
-          for (var i = 0; i < len; i++) {
-            var n = new Array(p.length + 1).fill(0), r = EXP[i];
-            for (var j = 0; j < p.length; j++) { n[j] ^= p[j]; n[j + 1] ^= gfMul(p[j], r); }
-            p = n;
-          }
-          return p;
-        }
-        function rsRem(data, len) {
-          var g = rsGen(len), rem = new Uint8Array(data.length + len);
-          for (var i = 0; i < data.length; i++) rem[i] = data[i];
-          for (var i = 0; i < data.length; i++) {
-            var f = rem[i];
-            if (f !== 0) for (var j = 0; j < g.length; j++) rem[i + j] ^= gfMul(g[j], f);
-          }
-          return rem.slice(data.length);
-        }
-        var VM = [null, [1,26,10,1,16,0,0], [2,44,16,1,28,0,0], [3,70,26,1,44,0,0], [4,100,18,2,32,0,0], [5,134,24,2,43,0,0], [6,172,16,4,27,0,0], [7,196,18,4,31,0,0], [8,242,22,2,38,2,39], [9,292,22,3,36,2,37], [10,346,26,4,43,1,44], [11,404,30,1,50,4,51], [12,466,22,6,36,2,37]];
-        var AP = [null, [], [6,18], [6,22], [6,26], [6,30], [6,34], [6,22,38], [6,24,42], [6,26,46], [6,28,50], [6,30,54], [6,32,58]];
-        function toSvg(text) {
-          var bytes = Array.from(new TextEncoder().encode(text));
-          var ver = -1;
-          for (var v = 1; v < VM.length; v++) {
-            var dcw = VM[v][3] * VM[v][4] + VM[v][5] * VM[v][6];
-            if (bytes.length <= Math.floor((dcw * 8 - (v <= 9 ? 12 : 20)) / 8)) { ver = v; break; }
-          }
-          if (ver < 0) return '';
-          var sp = VM[ver], ec = sp[2], g1B = sp[3], g1D = sp[4], g2B = sp[5], g2D = sp[6], dcw = g1B * g1D + g2B * g2D;
-          var bits = [];
-          function pb(val, l) { for (var i = l - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
-          pb(4, 4); pb(bytes.length, ver <= 9 ? 8 : 16);
-          for (var i = 0; i < bytes.length; i++) pb(bytes[i], 8);
-          pb(0, Math.min(4, dcw * 8 - bits.length));
-          while (bits.length % 8 !== 0) bits.push(0);
-          var db = [];
-          for (var i = 0; i < bits.length; i += 8) {
-            var b = 0; for (var k = 0; k < 8; k++) b = (b << 1) | bits[i + k]; db.push(b);
-          }
-          var pad = [0xec, 0x11], pi = 0;
-          while (db.length < dcw) { db.push(pad[pi & 1]); pi++; }
-          var dBlks = [], eBlks = [], off = 0;
-          for (var i = 0; i < g1B; i++) { var bl = db.slice(off, off + g1D); off += g1D; dBlks.push(bl); eBlks.push(rsRem(bl, ec)); }
-          for (var i = 0; i < g2B; i++) { var b2 = db.slice(off, off + g2D); off += g2D; dBlks.push(b2); eBlks.push(rsRem(b2, ec)); }
-          var cw = [], maxD = Math.max(g1D, g2D);
-          for (var c = 0; c < maxD; c++) for (var r = 0; r < dBlks.length; r++) if (c < dBlks[r].length) cw.push(dBlks[r][c]);
-          for (var c = 0; c < ec; c++) for (var r = 0; r < eBlks.length; r++) cw.push(eBlks[r][c]);
-          var sz = ver * 4 + 17, grid = new Int8Array(sz * sz), res = new Uint8Array(sz * sz);
-          function sf(r, c, d) { grid[r * sz + c] = d ? 1 : 0; res[r * sz + c] = 1; }
-          function pf(r0, c0) {
-            for (var dr = -1; dr <= 7; dr++) for (var dc = -1; dc <= 7; dc++) {
-              var r = r0 + dr, c = c0 + dc;
-              if (r < 0 || r >= sz || c < 0 || c >= sz) continue;
-              sf(r, c, !(dr === -1 || dr === 7 || dc === -1 || dc === 7) && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)));
-            }
-          }
-          pf(0, 0); pf(0, sz - 7); pf(sz - 7, 0);
-          var pos = AP[ver];
-          for (var i = 0; i < pos.length; i++) for (var j = 0; j < pos.length; j++) {
-            var ar = pos[i], ac = pos[j]; if (res[ar * sz + ac]) continue;
-            for (var dr = -2; dr <= 2; dr++) for (var dc = -2; dc <= 2; dc++) sf(ar + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
-          }
-          for (var k = 8; k < sz - 8; k++) { if (!res[6 * sz + k]) sf(6, k, k % 2 === 0); if (!res[k * sz + 6]) sf(k, 6, k % 2 === 0); }
-          sf(sz - 8, 8, true);
-          for (var k = 0; k <= 8; k++) if (k !== 6) { res[8 * sz + k] = 1; res[k * sz + 8] = 1; }
-          for (var k = 1; k <= 7; k++) res[(sz - k) * sz + 8] = 1;
-          for (var k = 1; k <= 8; k++) res[8 * sz + (sz - k)] = 1;
-          if (ver >= 7) {
-            var rem = ver << 12;
-            for (var i = 17; i >= 12; i--) if ((rem >>> i) & 1) rem ^= (0x1f25 << (i - 12));
-            var vb = (ver << 12) | rem;
-            for (var i = 0; i < 18; i++) { var bt = (vb >>> i) & 1, a = sz - 11 + (i % 3), b = Math.floor(i / 3); sf(a, b, bt === 1); sf(b, a, bt === 1); }
-          }
-          var bi = 0, tb = cw.length * 8, up = true;
-          for (var col = sz - 1; col >= 1; col -= 2) {
-            if (col === 6) col--;
-            for (var st = 0; st < sz; st++) {
-              var r = up ? (sz - 1 - st) : st;
-              for (var dx = 0; dx < 2; dx++) {
-                var c = col - dx, idx = r * sz + c;
-                if (!res[idx]) { grid[idx] = bi < tb ? ((cw[bi >>> 3] >>> (7 - (bi & 7))) & 1) : 0; bi++; }
-              }
-            }
-            up = !up;
-          }
-          var best = null, bestS = Infinity;
-          for (var m = 0; m < 8; m++) {
-            var g = new Int8Array(grid);
-            for (var r = 0; r < sz; r++) for (var c = 0; c < sz; c++) {
-              var id = r * sz + c;
-              if (!res[id]) {
-                var fl = m === 0 ? ((r + c) & 1) === 0 : m === 1 ? (r & 1) === 0 : m === 2 ? (c % 3) === 0 : m === 3 ? ((r + c) % 3) === 0 : m === 4 ? (((r >> 1) + Math.floor(c / 3)) & 1) === 0 : m === 5 ? ((r * c) % 2) + ((r * c) % 3) === 0 : m === 6 ? ((((r * c) % 2) + ((r * c) % 3)) & 1) === 0 : ((((r + c) & 1) + ((r * c) % 3)) & 1) === 0;
-                if (fl) g[id] ^= 1;
-              }
-            }
-            var rm = (m & 7) << 10;
-            for (var i = 14; i >= 10; i--) if ((rm >>> i) & 1) rm ^= (0x537 << (i - 10));
-            var fmt = (((m & 7) << 10) | rm) ^ 0x5412;
-            var tc = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
-            for (var i = 0; i < 15; i++) {
-              var bt = (fmt >>> (14 - i)) & 1, p = tc[i];
-              g[p[0] * sz + p[1]] = bt;
-              if (i < 7) g[(sz - 1 - i) * sz + 8] = bt; else g[8 * sz + (sz - 15 + i)] = bt;
-            }
-            var sc = 0;
-            for (var r = 0; r < sz - 1; r++) for (var c = 0; c < sz - 1; c++) {
-              var v = g[r * sz + c];
-              if (v === g[r * sz + c + 1] && v === g[(r + 1) * sz + c] && v === g[(r + 1) * sz + c + 1]) sc += 3;
-            }
-            if (sc < bestS) { bestS = sc; best = g; }
-          }
-          var mg = 4, dm = sz + mg * 2, pts = [];
-          for (var r = 0; r < sz; r++) for (var c = 0; c < sz; c++) if (best[r * sz + c]) pts.push('M' + (c + mg) + ',' + (r + mg) + 'h1v1h-1z');
-          return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + dm + ' ' + dm + '"><rect width="' + dm + '" height="' + dm + '" fill="#FFFFFF"/><path d="' + pts.join('') + '" fill="#0A0C10"/></svg>';
-        }
-        return { toSvg: toSvg };
-      })();
-
-      // -----------------------------------------------------------------------
-      // 7. Modals & Live GitHub Release Version Resolution
-      // -----------------------------------------------------------------------
-      var metaEl = document.querySelector('meta[name="kanso-github-repo"]');
-      var repo = (metaEl && metaEl.getAttribute('content')) ? metaEl.getAttribute('content').trim() : 'TROCK3338/kanso-site';
-      var apkUrl = 'https://github.com/' + repo + '/releases/latest/download/kanso-direct-universal-release.apk';
-      var dlModal = document.getElementById('download-modal');
-      var privModal = document.getElementById('privacy-modal');
-      var qrBox = document.getElementById('modal-qr-box');
-      var apkBtn = document.getElementById('modal-apk-btn');
-      var obtBtn = document.getElementById('modal-obt-btn');
-      if (apkBtn) apkBtn.href = apkUrl;
-      if (obtBtn) obtBtn.href = 'obtainium://add/' + encodeURIComponent('https://github.com/' + repo);
-      if (qrBox) qrBox.innerHTML = QRGen.toSvg(apkUrl);
-
-      function closeAll() {
-        if (dlModal) dlModal.classList.remove('open');
-        if (privModal) privModal.classList.remove('open');
-      }
-      document.querySelectorAll('[data-open-download]').forEach(function (el) {
-        el.addEventListener('click', function () { if (dlModal) dlModal.classList.add('open'); });
-      });
-      var privBtn = document.getElementById('open-privacy-btn');
-      if (privBtn) privBtn.addEventListener('click', function () { if (privModal) privModal.classList.add('open'); });
-      document.querySelectorAll('[data-close-modal]').forEach(function (el) { el.addEventListener('click', closeAll); });
-      [dlModal, privModal].forEach(function (m) {
-        if (m) m.addEventListener('click', function (e) { if (e.target === m) closeAll(); });
-      });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
-      if (window.location.hash === '#privacy' && privModal) privModal.classList.add('open');
-
-      if (window.fetch) {
-        fetch('https://api.github.com/repos/' + repo + '/releases/latest')
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (d) {
-            if (!d || !d.tag_name) return;
-            var a = (d.assets || []).find(function (x) { return x.name === 'kanso-direct-universal-release.apk'; }) ||
-              (d.assets || []).find(function (x) { return /\.apk$/i.test(x.name || ''); });
-            var verEl = document.getElementById('dl-ver');
-            if (verEl && a && a.size) verEl.textContent = d.tag_name + ' (' + (a.size / (1024 * 1024)).toFixed(1) + ' MB)';
-            if (a && a.browser_download_url && apkBtn) {
-              apkBtn.href = a.browser_download_url;
-              if (qrBox) qrBox.innerHTML = QRGen.toSvg(a.browser_download_url);
-            }
-          })
-          .catch(function () {});
-      }
-    })();
-  </script>
+  <script type="module" src="/js/site.js"></script>
 </body>
 </html>

@@ -6,14 +6,14 @@
   <!-- Layer 1: Adaptive UI -->
   <rect x="42" y="102" width="1196" height="68" rx="16" fill="#12151C" stroke="#252B38"/>
   <text x="64" y="132" fill="#4ADE80" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Jetpack Compose Material 3 Adaptive UI (WindowSizeClass)</text>
-  <text x="64" y="154" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="12">Onboarding · Home · Focus + Desk Mode · Shield · Silent Rooms · Insights · Theme Studio (Phone NavigationBar / Tablet NavigationRail)</text>
+  <text x="64" y="154" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="12">Onboarding · Home · Focus + Desk Mode · Shield · Silent Rooms · Insights · Theme Studio (Phone Bottom Bar / Tablet Side Rail)</text>
 
   <!-- Connector Arrows -->
   <line x1="640" y1="170" x2="640" y2="196" stroke="#4ADE80" stroke-width="2"/>
 
   <!-- Layer 2: LiveStateBus & Room -->
   <rect x="42" y="196" width="1196" height="58" rx="16" fill="#121C16" stroke="#22C55E" stroke-opacity="0.45"/>
-  <text x="640" y="222" text-anchor="middle" fill="#F4F6FA" font-family="system-ui, sans-serif" font-size="14" font-weight="700">LiveStateBus (Reactive StateFlows)  +  Local Room SQLite DB &amp; DataStore Preferences</text>
+  <text x="640" y="222" text-anchor="middle" fill="#F4F6FA" font-family="system-ui, sans-serif" font-size="14" font-weight="700">LiveStateBus (Reactive StateFlows)  +  Local Room SQLite DB &amp; On-Device Preferences</text>
   <text x="640" y="242" text-anchor="middle" fill="#4ADE80" font-family="system-ui, sans-serif" font-size="12">Schedules · App Budgets · Strict Locks · JSON Backup · UsageStatsManager.queryEvents() Split-Screen Interval Merger</text>
 
   <!-- Connectors to 4 Services -->
@@ -37,13 +37,13 @@
 
   <rect x="649" y="282" width="286" height="106" rx="16" fill="#12151C" stroke="#252B38"/>
   <text x="667" y="310" fill="#2DD4BF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">LocalDnsVpnService</text>
-  <text x="667" y="332" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">On-Device UDP/53 DNS Sinkhole</text>
-  <text x="667" y="352" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="11">MIT StevenBlack + TTL=0 Responses</text>
-  <text x="667" y="370" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="11">Zero Ad-Blocking (Play Compliant)</text>
+  <text x="667" y="332" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">On-Device Local DNS Filter</text>
+  <text x="667" y="352" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="11">MIT StevenBlack + Local Block Responses</text>
+  <text x="667" y="370" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="11">Zero Logging (Play Compliant)</text>
 
   <rect x="952" y="282" width="286" height="106" rx="16" fill="#12151C" stroke="#252B38"/>
   <text x="970" y="310" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="14" font-weight="700">ProceduralSoundEngine</text>
-  <text x="970" y="332" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">7-Channel 44.1kHz PCM Synth</text>
+  <text x="970" y="332" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">7-Channel On-Device PCM Synth</text>
   <text x="970" y="352" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="11">White · Pink · Brown · Rain · Lo-Fi</text>
   <text x="970" y="370" fill="#94A0B8" font-family="system-ui, sans-serif" font-size="11">40Hz &amp; 10Hz Headphone Binaural</text>
 </svg>

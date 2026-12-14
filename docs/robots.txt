@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kanso.amansinghal.life/sitemap.xml
