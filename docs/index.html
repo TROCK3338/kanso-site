@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#050608">
+  <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://kanso.amansinghal.life/">
-  <meta property="og:title" content="Kanso — Block Distracting Apps & Reels. Reclaim 3+ Hours a Day.">
-  <meta property="og:description" content="100% free Android app & Reels/Shorts blocker, Pomodoro timer, Strict Mode, YouTube Study Mode & 7-channel focus audio for phones and 8&quot;-11&quot; student tablets.">
+  <meta property="og:title" content="Kanso — Block Distracting Apps & Reels. ₹0 Forever.">
+  <meta property="og:description" content="Continuous focus without friction. Surgical Reels & Shorts blocker, Strict Mode, YouTube Study Mode, and 7-channel procedural audio for Android phones & student tablets.">
   <meta property="og:url" content="https://kanso.amansinghal.life/">
   <meta name="kanso-github-repo" content="TROCK3338/kanso-site">
-  <title>Kanso — Block Distractions. Reclaim Your Focus.</title>
-  <meta name="description" content="Kanso helps students and deep workers stop Instagram Reels, YouTube Shorts, and mindless phone opens without losing DMs or study lectures. 100% free forever.">
+  <title>Kanso — Focus Without Friction</title>
+  <meta name="description" content="Kanso blocks Instagram Reels, YouTube Shorts, and distracting apps in under 50 ms. Designed for Android phones and 8&quot;-11&quot; student tablets — 100% free forever.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,36 +19,33 @@
 
   <style>
     :root {
-      --bg-canvas: #050608;
-      --bg-pure: #000000;
-      --surface-card: rgba(18, 21, 28, 0.72);
-      --surface-solid: #10131A;
-      --surface-elevated: #181C26;
-      --border: rgba(255, 255, 255, 0.085);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text-primary: #F5F7FA;
-      --text-secondary: #98A3B8;
-      --text-muted: #5F6B82;
-      --accent: #4ADE80;
-      --accent-ink: #04210F;
-      --accent-glow: rgba(74, 222, 128, 0.22);
+      --bg: #000000;
+      --surface: #0B0D12;
+      --card: rgba(18, 21, 29, 0.72);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hi: rgba(255, 255, 255, 0.18);
+      --text: #F5F7FA;
+      --muted: #94A0B8;
+      --dim: #5F6B82;
+      --sage: #4ADE80;
+      --sage-ink: #04210F;
       --coral: #F87171;
       --amber: #FBBF24;
       --indigo: #818CF8;
       --teal: #2DD4BF;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-serif: 'Instrument Serif', Georgia, serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; background: var(--bg-canvas); }
-    body {
+    html, body {
       margin: 0;
-      background: var(--bg-canvas);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      line-height: 1.6;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
@@ -56,736 +53,682 @@
     button { font-family: inherit; cursor: pointer; }
     .tnum { font-variant-numeric: tabular-nums; }
 
-    /* Atmospheric Dynamic Ambient Glow */
-    .ambient-stage {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-    .ambient-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(110px);
-      opacity: 0.42;
-      transition: background 0.9s ease, transform 1.2s ease;
-    }
-    .orb-1 {
-      width: 640px;
-      height: 640px;
-      top: -180px;
-      left: 10%;
-      background: radial-gradient(circle, rgba(74, 222, 128, 0.28), transparent 70%);
-    }
-    .orb-2 {
-      width: 560px;
-      height: 560px;
-      bottom: -140px;
-      right: 5%;
-      background: radial-gradient(circle, rgba(129, 140, 248, 0.16), transparent 70%);
-    }
-
-    .wrap {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Sticky Glass Navigation */
-    .nav-wrap {
+    /* Minimal Top Header */
+    .top-nav {
       position: fixed;
       top: 16px;
       left: 0;
       right: 0;
-      z-index: 50;
+      z-index: 60;
       padding: 0 20px;
       pointer-events: none;
     }
-    .nav-pill {
+    .nav-bar {
       pointer-events: auto;
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
-      height: 60px;
-      padding: 0 12px 0 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      height: 56px;
+      padding: 0 10px 0 18px;
       border-radius: 999px;
-      background: rgba(12, 14, 20, 0.72);
+      background: rgba(10, 12, 17, 0.68);
       backdrop-filter: blur(22px) saturate(160%);
       -webkit-backdrop-filter: blur(22px) saturate(160%);
       border: 1px solid var(--border);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
     }
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       letter-spacing: -0.02em;
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 24px;
     }
     .nav-links a {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
-      color: var(--text-secondary);
+      color: var(--muted);
       transition: color 0.2s ease;
     }
-    .nav-links a:hover { color: var(--text-primary); }
-    .nav-cta {
-      display: inline-flex;
+    .nav-links a:hover { color: var(--text); }
+    .nav-right {
+      display: flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: none;
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 700;
-      font-size: 0.88rem;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 0 26px rgba(74, 222, 128, 0.28);
     }
-    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 32px rgba(74, 222, 128, 0.42); }
-    @media (max-width: 780px) { .nav-links { display: none; } }
-
-    /* Hero */
-    .hero {
-      padding: 132px 0 84px;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 48px;
-      align-items: center;
-    }
-    @media (max-width: 960px) {
-      .hero { padding: 112px 0 56px; }
-      .hero-grid { grid-template-columns: 1fr; text-align: center; }
-    }
-    .eyebrow {
+    .audio-pill {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 7px 14px;
+      gap: 6px;
+      padding: 8px 13px;
       border-radius: 999px;
-      background: rgba(74, 222, 128, 0.08);
-      border: 1px solid rgba(74, 222, 128, 0.26);
-      color: var(--accent);
-      font-size: 0.82rem;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-size: 0.8rem;
       font-weight: 600;
-      letter-spacing: 0.01em;
+      transition: all 0.2s ease;
     }
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
+    .audio-pill.playing {
+      border-color: rgba(74, 222, 128, 0.45);
+      color: var(--sage);
+      background: rgba(74, 222, 128, 0.1);
+    }
+    .nav-dl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 17px;
+      border-radius: 999px;
+      border: none;
+      background: var(--sage);
+      color: var(--sage-ink);
+      font-weight: 700;
+      font-size: 0.84rem;
+      box-shadow: 0 0 24px rgba(74, 222, 128, 0.26);
+      transition: transform 0.2s ease;
+    }
+    .nav-dl:hover { transform: translateY(-1px); }
+    @media (max-width: 820px) { .nav-links { display: none; } }
+    @media (max-width: 480px) { .audio-pill span.label { display: none; } }
+
+    /* Right-Edge Act Scrubber Dots */
+    .act-rail {
+      position: fixed;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .act-rail.visible { opacity: 1; pointer-events: auto; }
+    @media (max-width: 900px) { .act-rail { display: none; } }
+    .act-dot-btn {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      background: none;
+      border: none;
+      padding: 2px 0;
+      color: var(--dim);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .act-dot-btn span.dot {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
-      animation: pulseDot 2.2s infinite ease-in-out;
+      background: rgba(255, 255, 255, 0.18);
+      transition: all 0.25s ease;
     }
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.55; }
+    .act-dot-btn span.lbl {
+      opacity: 0;
+      transform: translateX(6px);
+      transition: all 0.25s ease;
+    }
+    .act-dot-btn:hover span.lbl,
+    .act-dot-btn.active span.lbl { opacity: 1; transform: translateX(0); }
+    .act-dot-btn.active { color: var(--sage); }
+    .act-dot-btn.active span.dot {
+      background: var(--sage);
+      transform: scale(1.45);
+      box-shadow: 0 0 12px var(--sage);
     }
 
-    .hero h1 {
-      margin: 22px 0 18px;
-      font-size: clamp(2.65rem, 5.2vw, 4.35rem);
+    /* =======================================================================
+       THE 5-ACT APPLE-STYLE PINNED 3D SCROLL CINEMA
+    ======================================================================= */
+    .cinema-stage {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 660px;
+      overflow: hidden;
+      background: #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    #cinema-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .cinema-aura {
+      position: absolute;
+      width: 680px;
+      height: 680px;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -48%);
+      background: radial-gradient(circle, rgba(248, 113, 113, 0.18) 0%, rgba(0, 0, 0, 0) 68%);
+      filter: blur(42px);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Editorial Headline Overlay Band (Top of 100vh stage) */
+    .cinema-headlines {
+      position: absolute;
+      top: 86px;
+      left: 20px;
+      right: 20px;
+      z-index: 20;
+      text-align: center;
+      pointer-events: none;
+      height: 118px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .act-title {
+      position: absolute;
+      max-width: 820px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .act-title.act-1-title { opacity: 1; transform: translateY(0); }
+    .act-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 8px;
+    }
+    .act-title h1,
+    .act-title h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4.4vw, 3.65rem);
       font-weight: 800;
-      line-height: 1.04;
+      line-height: 1.06;
       letter-spacing: -0.04em;
     }
-    .hero h1 em {
-      display: block;
-      font-family: var(--font-serif);
+    .act-title em {
+      font-family: var(--serif);
       font-style: italic;
       font-weight: 400;
-      font-size: clamp(2.9rem, 5.6vw, 4.75rem);
-      line-height: 1.02;
-      background: linear-gradient(125deg, #F5F7FA 15%, #4ADE80 75%, #2DD4BF 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      padding-bottom: 4px;
+      font-size: clamp(2.2rem, 4.8vw, 4rem);
+      color: var(--sage);
     }
-    .hero-sub {
-      margin: 0 0 32px;
-      max-width: 540px;
-      color: var(--text-secondary);
-      font-size: 1.12rem;
-      line-height: 1.65;
-    }
-    @media (max-width: 960px) { .hero-sub { margin: 0 auto 28px; } }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-    }
-    @media (max-width: 960px) { .hero-actions { justify-content: center; } }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 16px 28px;
-      border-radius: 999px;
-      border: none;
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      box-shadow: 0 12px 38px rgba(74, 222, 128, 0.28);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 44px rgba(74, 222, 128, 0.4); }
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 15px 22px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--text-primary);
-      font-size: 0.96rem;
-      font-weight: 600;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255,255,255,0.28); }
-
-    .hero-trust {
-      margin-top: 22px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 18px;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      font-weight: 500;
-    }
-    @media (max-width: 960px) { .hero-trust { justify-content: center; } }
-    .hero-trust span { display: inline-flex; align-items: center; gap: 6px; }
-    .hero-trust b { color: var(--text-secondary); font-weight: 600; }
-
-    /* Hero Device Stage */
-    .hero-stage {
+    /* 3D Perspective Hardware Stage */
+    .perspective-world {
       position: relative;
+      z-index: 10;
+      perspective: 1500px;
+      width: 100%;
       height: 520px;
       display: flex;
       align-items: center;
       justify-content: center;
+      margin-top: 72px;
     }
-    @media (max-width: 960px) { .hero-stage { height: 470px; margin-top: 12px; } }
-    .hero-glow-ring {
+
+    /* Concentric Emerald Shield Rings (Act 2 Explosion) */
+    .shield-burst-ring {
       position: absolute;
-      width: 380px;
-      height: 380px;
+      width: 220px;
+      height: 220px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(74, 222, 128, 0.24) 0%, rgba(45, 212, 191, 0.06) 50%, transparent 72%);
-      filter: blur(20px);
+      border: 1.5px solid rgba(74, 222, 128, 0.55);
+      box-shadow: 0 0 40px rgba(74, 222, 128, 0.2);
+      opacity: 0;
+      transform: scale(0.3);
+      pointer-events: none;
     }
-    .device-tablet-mini {
+
+    /* Floating Distraction Cards (Act 1 -> Blast Out in Act 2) */
+    .chaos-card {
       position: absolute;
-      right: -6px;
-      bottom: 42px;
-      width: 260px;
-      height: 174px;
-      border-radius: 22px;
-      background: #000000;
-      border: 3px solid #2A3242;
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.78);
-      padding: 16px 18px;
+      z-index: 14;
+      padding: 10px 15px;
+      border-radius: 14px;
+      background: rgba(20, 14, 18, 0.82);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(248, 113, 113, 0.34);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transform: rotate(3deg);
-      z-index: 1;
-    }
-    @media (max-width: 560px) { .device-tablet-mini { display: none; } }
-
-    .device-phone-hero {
-      position: relative;
-      z-index: 2;
-      width: 268px;
-      height: 505px;
-      border-radius: 40px;
-      background: #000000;
-      border: 4px solid #2A3242;
-      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.88), inset 0 0 0 1px rgba(255,255,255,0.06);
-      padding: 18px 18px 22px;
-      display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      transform: translateX(-42px);
-      overflow: hidden;
+      gap: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      pointer-events: none;
     }
-    @media (max-width: 560px) { .device-phone-hero { transform: none; height: 460px; width: 248px; } }
+    .chaos-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--coral);
+      box-shadow: 0 0 10px var(--coral);
+    }
+    .chaos-1 { transform: translate(-235px, -135px) rotate(-6deg); }
+    .chaos-2 { transform: translate(235px, -110px) rotate(5deg); }
+    .chaos-3 { transform: translate(-260px, 18px) rotate(4deg); }
+    .chaos-4 { transform: translate(250px, 34px) rotate(-5deg); }
+    .chaos-5 { transform: translate(-215px, 150px) rotate(-4deg); }
+    .chaos-6 { transform: translate(225px, 152px) rotate(6deg); }
+    @media (max-width: 720px) {
+      .chaos-card { font-size: 0.72rem; padding: 7px 11px; }
+      .chaos-1 { transform: translate(-120px, -165px) rotate(-5deg); }
+      .chaos-2 { transform: translate(120px, -155px) rotate(4deg); }
+      .chaos-3 { transform: translate(-135px, 0px) rotate(3deg); }
+      .chaos-4 { transform: translate(135px, 10px) rotate(-4deg); }
+      .chaos-5 { transform: translate(-115px, 165px) rotate(-3deg); }
+      .chaos-6 { transform: translate(115px, 170px) rotate(5deg); }
+    }
 
-    .phone-notch {
+    /* 3D Titanium Device Frame (Morphs Phone -> Exploded 3D -> 10" Tablet) */
+    .hero-device {
+      position: relative;
+      width: 256px;
+      height: 468px;
+      border-radius: 40px;
+      transform-style: preserve-3d;
+      background: linear-gradient(145deg, #2B3445 0%, #141923 50%, #222938 100%);
+      padding: 6px;
+      box-shadow:
+        0 40px 100px rgba(0, 0, 0, 0.92),
+        0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+    .device-bezel-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 34px;
+      background: #000000;
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+    .device-dynamic-island {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
       width: 72px;
       height: 16px;
       border-radius: 999px;
-      background: #141821;
+      background: #12161F;
+      z-index: 30;
     }
-    .phone-radial {
+
+    /* Screen 1: Chaotic Reels Feed (Act 1) */
+    .screen-chaos {
       position: absolute;
-      top: -40px;
-      left: 0;
-      right: 0;
-      height: 240px;
-      background: radial-gradient(circle at 50% 0%, rgba(74, 222, 128, 0.2), transparent 72%);
-      pointer-events: none;
+      inset: 0;
+      padding: 40px 16px 18px;
+      background: linear-gradient(180deg, #190D14 0%, #09090D 55%, #160A10 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    .shield-pill {
+    .reel-mock-card {
+      flex: 1;
+      margin: 8px 0;
+      border-radius: 20px;
+      background: linear-gradient(155deg, #2D1622 0%, #11131A 60%, #24121D 100%);
+      border: 1px solid rgba(248, 113, 113, 0.25);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .reel-play-tri {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: grid;
+      place-items: center;
+      margin: auto;
+    }
+
+    /* Screen 2: Kanso Full-Screen Obsidian Shield (Clip-Wiped in Act 2) */
+    .screen-shield {
+      position: absolute;
+      inset: 0;
+      padding: 42px 18px 22px;
+      background: radial-gradient(circle at 50% 10%, rgba(74, 222, 128, 0.22), #000000 58%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      clip-path: circle(0% at 50% 50%);
+      z-index: 5;
+    }
+    .pill-badge {
       padding: 5px 12px;
       border-radius: 999px;
       background: rgba(74, 222, 128, 0.12);
-      border: 1px solid rgba(74, 222, 128, 0.35);
-      color: var(--accent);
-      font-size: 0.65rem;
+      border: 1px solid rgba(74, 222, 128, 0.36);
+      color: var(--sage);
+      font-size: 0.64rem;
       font-weight: 700;
       letter-spacing: 0.08em;
     }
-    .komo-svg-wrap {
-      animation: komoFloat 4s ease-in-out infinite;
+
+    /* Screen 3: Exploded 3D Glassmorphic Layers (Act 3) */
+    .layer-stack {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      pointer-events: none;
+      z-index: 12;
+      opacity: 0;
     }
-    @keyframes komoFloat {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-6px) scale(1.03); }
+    .layer-plane {
+      position: absolute;
+      inset: 14px;
+      border-radius: 26px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backface-visibility: hidden;
     }
-    .mock-cta-green {
-      width: 100%;
-      padding: 12px;
+    .layer-1 {
+      background: rgba(16, 22, 32, 0.88);
+      border: 1px solid rgba(45, 212, 191, 0.55);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+    }
+    .layer-2 {
+      background: rgba(15, 25, 20, 0.86);
+      border: 1px solid rgba(74, 222, 128, 0.62);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72);
+    }
+    .layer-3 {
+      background: rgba(24, 20, 12, 0.86);
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Floating Exploded Callouts (Act 3) */
+    .callout-box {
+      position: absolute;
+      z-index: 22;
+      padding: 11px 16px;
+      border-radius: 14px;
+      background: rgba(12, 14, 20, 0.88);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-hi);
+      max-width: 245px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .callout-1 { right: calc(50% - 390px); top: 96px; border-left: 3px solid var(--teal); }
+    .callout-2 { right: calc(50% - 415px); top: 215px; border-left: 3px solid var(--sage); }
+    .callout-3 { right: calc(50% - 385px); top: 334px; border-left: 3px solid var(--amber); }
+    @media (max-width: 900px) { .callout-box { display: none; } }
+
+    /* Screen 4: 10" Student Tablet Desk Mode (Act 4 & 5) */
+    .screen-tablet {
+      position: absolute;
+      inset: 0;
+      padding: 22px 26px;
+      background: radial-gradient(circle at 25% 20%, rgba(129, 140, 248, 0.14), #000000 65%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      z-index: 15;
+    }
+    .tablet-split {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: center;
+      margin: auto 0;
+    }
+
+    /* Bottom Action Bar inside Cinema (Scroll Cue -> Act 5 CTA) */
+    .cinema-footer {
+      position: absolute;
+      bottom: 26px;
+      left: 20px;
+      right: 20px;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
       border-radius: 999px;
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-align: center;
-    }
-    .mock-cta-ghost {
-      width: 100%;
-      padding: 10px;
-      border-radius: 999px;
-      background: #12151C;
-      border: 1px solid #252B38;
-      color: #CBD5E1;
-      font-size: 0.72rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
       font-weight: 600;
-      text-align: center;
+      color: var(--muted);
     }
+    .act5-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+    }
+    .act5-cta-row.interactive { pointer-events: auto; }
 
-    /* Editorial Word-Scrub Statement */
-    .statement-section {
-      padding: 96px 0 110px;
-    }
-    .statement-box {
-      max-width: 900px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .statement-text {
-      font-size: clamp(1.85rem, 3.8vw, 3.1rem);
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 15px 28px;
+      border-radius: 999px;
+      border: none;
+      background: var(--sage);
+      color: var(--sage-ink);
+      font-size: 0.98rem;
       font-weight: 700;
-      line-height: 1.24;
-      letter-spacing: -0.03em;
-      color: var(--text-primary);
+      box-shadow: 0 12px 36px rgba(74, 222, 128, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .statement-text .word {
-      display: inline-block;
-      transition: color 0.2s ease;
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 46px rgba(74, 222, 128, 0.44); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hi);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 600;
     }
-    .statement-text .word.accent-word {
-      color: var(--accent);
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.09); }
+
+    /* =======================================================================
+       POST-CINEMA SECTIONS (SPECS, INTERACTIVE STUDIO, COMPARE, FAQ)
+    ======================================================================= */
+    .wrap {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .specs-band {
+      padding: 96px 0 72px;
+      border-top: 1px solid var(--border);
+    }
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 820px) { .specs-grid { grid-template-columns: repeat(2, 1fr); } }
+    .spec-box {
+      padding: 26px 22px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .spec-val {
+      font-size: clamp(2rem, 3.6vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--sage);
+      line-height: 1.08;
+    }
+    .spec-lbl {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 500;
     }
 
-    /* GSAP PINNED SHOWCASE TABS */
-    .showcase-section {
-      padding: 40px 0 96px;
-    }
+    .section { padding: 72px 0; }
     .section-head {
       text-align: center;
-      max-width: 720px;
-      margin: 0 auto 56px;
+      max-width: 700px;
+      margin: 0 auto 48px;
     }
-    .section-tag {
-      display: inline-block;
-      font-size: 0.8rem;
+    .section-head .tag {
+      font-size: 0.76rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 12px;
+      color: var(--sage);
     }
     .section-head h2 {
-      margin: 0 0 14px;
-      font-size: clamp(2rem, 3.8vw, 3rem);
+      margin: 10px 0 12px;
+      font-size: clamp(1.95rem, 3.6vw, 2.85rem);
       font-weight: 800;
-      line-height: 1.1;
       letter-spacing: -0.035em;
+      line-height: 1.1;
     }
-    .section-head p {
-      margin: 0;
-      color: var(--text-secondary);
-      font-size: 1.06rem;
-    }
+    .section-head p { margin: 0; color: var(--muted); font-size: 1.02rem; }
 
-    .showcase-pinned-wrap {
+    .feature-grid {
       display: grid;
-      grid-template-columns: 1fr 1.05fr;
-      gap: 56px;
-      align-items: center;
-      min-height: 620px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
     }
-    @media (max-width: 960px) {
-      .showcase-pinned-wrap {
-        grid-template-columns: 1fr;
-        gap: 28px;
-        min-height: auto;
-      }
+    @media (max-width: 920px) { .feature-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .feature-grid { grid-template-columns: 1fr; } }
+
+    .f-card {
+      padding: 26px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .f-card:hover { border-color: var(--border-hi); transform: translateY(-2px); }
+    .f-card h3 { margin: 0; font-size: 1.12rem; font-weight: 700; letter-spacing: -0.015em; }
+    .f-card p { margin: 0; color: var(--muted); font-size: 0.91rem; line-height: 1.55; }
+    .f-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--sage);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
 
-    .tabs-list {
+    /* Comparison */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    @media (max-width: 760px) { .compare-grid { grid-template-columns: 1fr; } }
+    .compare-card {
+      padding: 30px;
+      border-radius: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .compare-card.win {
+      background: linear-gradient(160deg, rgba(74, 222, 128, 0.09), #0B0D12 58%);
+      border-color: rgba(74, 222, 128, 0.38);
+    }
+    .compare-list {
+      list-style: none;
+      margin: 18px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .compare-list li { display: flex; gap: 10px; }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-    @media (max-width: 960px) {
-      .tabs-list {
-        flex-direction: row;
-        overflow-x: auto;
-        padding-bottom: 8px;
-        scrollbar-width: none;
-      }
-      .tabs-list::-webkit-scrollbar { display: none; }
-    }
-
-    .tab-item {
-      position: relative;
-      text-align: left;
-      padding: 18px 20px 18px 22px;
-      border-radius: 18px;
-      border: 1px solid transparent;
-      background: rgba(255, 255, 255, 0.015);
-      color: var(--text-secondary);
-      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
-      overflow: hidden;
-    }
-    @media (max-width: 960px) {
-      .tab-item {
-        min-width: 240px;
-        flex-shrink: 0;
-      }
-    }
-    .tab-item:hover {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-primary);
-    }
-    .tab-item.active {
-      background: rgba(18, 21, 28, 0.92);
-      border-color: rgba(74, 222, 128, 0.34);
-      color: var(--text-primary);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
-    }
-    .tab-progress {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 3.5px;
-      background: var(--tab-accent, var(--accent));
-      transform: scaleY(0);
-      transform-origin: top;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .tab-item.active .tab-progress { transform: scaleY(1); }
-    .tab-kicker {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--tab-accent, var(--accent));
-      margin-bottom: 4px;
-      opacity: 0.75;
-    }
-    .tab-item.active .tab-kicker { opacity: 1; }
-    .tab-title {
-      font-size: 1.06rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      margin-bottom: 4px;
-    }
-    .tab-desc {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      line-height: 1.48;
-      display: none;
-    }
-    .tab-item.active .tab-desc { display: block; }
-    @media (max-width: 960px) { .tab-desc { display: block; font-size: 0.82rem; } }
-
-    /* Morphing Stage Device */
-    .stage-container {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 540px;
-      padding: 28px;
-      border-radius: 32px;
-      background: radial-gradient(circle at 50% 35%, rgba(74, 222, 128, 0.14), rgba(16, 19, 26, 0.85) 68%);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      transition: background 0.6s ease;
-    }
-    .stage-device {
-      width: 288px;
-      height: 500px;
-      border-radius: 38px;
-      background: #000000;
-      border: 4px solid #2C3546;
-      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), height 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.55s ease;
-    }
-    .stage-device.tablet-wide {
-      width: 460px;
-      height: 310px;
-      border-radius: 26px;
-      padding: 22px 26px;
-    }
-    @media (max-width: 560px) {
-      .stage-device.tablet-wide { width: 100%; height: 320px; }
-    }
-    .stage-screen {
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    /* Live Web Audio Equalizer Bars */
-    .eq-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 16px;
-    }
-    .eq-bar {
-      width: 3px;
-      height: 6px;
-      border-radius: 2px;
-      background: var(--accent);
-      transition: height 0.2s ease;
-    }
-    .eq-playing .eq-bar:nth-child(1) { animation: eq1 0.65s infinite alternate; }
-    .eq-playing .eq-bar:nth-child(2) { animation: eq2 0.48s infinite alternate; }
-    .eq-playing .eq-bar:nth-child(3) { animation: eq3 0.72s infinite alternate; }
-    .eq-playing .eq-bar:nth-child(4) { animation: eq2 0.56s infinite alternate; }
-    @keyframes eq1 { from { height: 4px; } to { height: 15px; } }
-    @keyframes eq2 { from { height: 6px; } to { height: 16px; } }
-    @keyframes eq3 { from { height: 3px; } to { height: 12px; } }
-
-    /* Bento Grid (Phones + Student Tablets) */
-    .bento-section {
-      padding: 88px 0;
-    }
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 18px;
-    }
-    .bento-card {
-      grid-column: span 6;
-      padding: 28px;
-      border-radius: 24px;
-      background: var(--surface-card);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(16px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      transition: border-color 0.25s ease, transform 0.25s ease;
-    }
-    .bento-card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-    }
-    .bento-card.wide { grid-column: span 7; }
-    .bento-card.narrow { grid-column: span 5; }
-    @media (max-width: 860px) {
-      .bento-card, .bento-card.wide, .bento-card.narrow { grid-column: span 12; }
-    }
-    .bento-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      display: grid;
-      place-items: center;
-      background: rgba(74, 222, 128, 0.12);
-      border: 1px solid rgba(74, 222, 128, 0.25);
-      color: var(--accent);
-    }
-    .bento-card h3 {
-      margin: 0;
-      font-size: 1.24rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .bento-card p {
-      margin: 0;
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-    }
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .chip {
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      font-weight: 600;
-    }
-
-    /* Comparison Cards */
-    .compare-section { padding: 72px 0; }
-    .compare-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      max-width: 920px;
-      margin: 0 auto;
-    }
-    @media (max-width: 780px) { .compare-grid { grid-template-columns: 1fr; } }
-    .compare-card {
-      padding: 30px;
-      border-radius: 24px;
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-    }
-    .compare-card.kanso-win {
-      background: linear-gradient(160deg, rgba(74, 222, 128, 0.09), rgba(16, 19, 26, 0.95) 55%);
-      border-color: rgba(74, 222, 128, 0.36);
-    }
-    .compare-price {
-      font-size: 2.2rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin: 8px 0 18px;
-    }
-    .compare-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      font-size: 0.94rem;
-      color: var(--text-secondary);
-    }
-    .compare-list li { display: flex; align-items: flex-start; gap: 10px; }
-
-    /* FAQ Accordion */
-    .faq-section { padding: 72px 0; }
-    .faq-list {
-      max-width: 780px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
     .faq-item {
       border-radius: 18px;
-      background: var(--surface-solid);
+      background: var(--surface);
       border: 1px solid var(--border);
       overflow: hidden;
     }
     .faq-q {
       width: 100%;
-      padding: 20px 22px;
+      padding: 18px 22px;
       background: transparent;
       border: none;
-      color: var(--text-primary);
+      color: var(--text);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       text-align: left;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
     }
-    .faq-plus {
-      font-size: 1.3rem;
-      color: var(--accent);
-      transition: transform 0.25s ease;
-    }
+    .faq-plus { color: var(--sage); font-size: 1.25rem; transition: transform 0.25s ease; }
     .faq-item.open .faq-plus { transform: rotate(45deg); }
-    .faq-a {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.32s ease;
-    }
-    .faq-a-inner {
-      padding: 0 22px 20px;
-      color: var(--text-secondary);
-      font-size: 0.93rem;
-      line-height: 1.6;
-    }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .faq-a-inner { padding: 0 22px 18px; color: var(--muted); font-size: 0.91rem; line-height: 1.6; }
 
-    /* Final CTA Banner */
-    .final-cta {
-      padding: 40px 0 96px;
-    }
-    .final-cta-box {
-      padding: 64px 32px;
-      border-radius: 32px;
-      text-align: center;
-      background: radial-gradient(circle at 50% 0%, rgba(74, 222, 128, 0.18), rgba(16, 19, 26, 0.95) 70%);
-      border: 1px solid rgba(74, 222, 128, 0.3);
-    }
-    .final-cta-box h2 {
-      margin: 0 0 12px;
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 800;
-      letter-spacing: -0.035em;
-    }
-    .final-cta-box p {
-      margin: 0 auto 28px;
-      max-width: 520px;
-      color: var(--text-secondary);
-      font-size: 1.04rem;
-    }
-
-    /* Minimal Footer */
     footer {
       border-top: 1px solid var(--border);
       padding: 36px 0 56px;
-      color: var(--text-muted);
-      font-size: 0.86rem;
+      color: var(--dim);
+      font-size: 0.85rem;
     }
     .footer-inner {
       display: flex;
@@ -794,26 +737,16 @@
       justify-content: space-between;
       gap: 16px;
     }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-    .footer-links a:hover, .footer-links button:hover { color: var(--text-primary); }
-    .link-btn {
-      background: none;
-      border: none;
-      padding: 0;
-      color: inherit;
-      font-size: inherit;
-    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a:hover, .footer-links button:hover { color: var(--text); }
+    .link-btn { background: none; border: none; padding: 0; color: inherit; font-size: inherit; }
 
-    /* Clean Modals (Download QR + Privacy) */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       backdrop-filter: blur(12px);
       display: none;
       align-items: center;
@@ -823,15 +756,15 @@
     .modal-backdrop.open { display: flex; }
     .modal-card {
       width: 100%;
-      max-width: 460px;
+      max-width: 450px;
       max-height: 90vh;
       overflow-y: auto;
       border-radius: 26px;
       background: #10131A;
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border-hi);
       padding: 28px;
-      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.85);
       position: relative;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.9);
     }
     .modal-close {
       position: absolute;
@@ -841,8 +774,8 @@
       height: 34px;
       border-radius: 50%;
       border: 1px solid var(--border);
-      background: var(--surface-elevated);
-      color: var(--text-primary);
+      background: #181C26;
+      color: var(--text);
       font-size: 1.1rem;
       display: grid;
       place-items: center;
@@ -856,30 +789,15 @@
       background: #FFFFFF;
     }
     .qr-box svg { width: 100%; height: 100%; display: block; }
-    .modal-meta {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
   </style>
 </head>
 <body>
-  <div class="ambient-stage" aria-hidden="true">
-    <div class="ambient-orb orb-1" id="ambient-orb-1"></div>
-    <div class="ambient-orb orb-2" id="ambient-orb-2"></div>
-  </div>
 
-  <!-- Sticky Pill Navigation -->
-  <div class="nav-wrap">
-    <nav class="nav-pill" aria-label="Primary Navigation">
-      <a href="#" class="brand">
-        <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+  <!-- Floating Glass Nav -->
+  <div class="top-nav">
+    <nav class="nav-bar" aria-label="Primary">
+      <a href="#cinema-stage" class="brand">
+        <svg width="26" height="26" viewBox="0 0 36 36" fill="none" aria-hidden="true">
           <circle cx="18" cy="18" r="17" fill="#121C16" stroke="#4ADE80" stroke-opacity="0.45"/>
           <path d="M18 11C18 7.5 22 6 24 7.5C24.8 9.2 21.8 11.4 18 11Z" fill="#4ADE80"/>
           <path d="M10.5 20.5C10.2 15 13.8 11.5 18.2 11.5C22.6 11.5 25.8 15 25.4 20.5C25 25 21.8 26.8 18 26.8C14 26.8 10.8 24.8 10.5 20.5Z" fill="#1E293B" stroke="#4ADE80" stroke-width="1.4"/>
@@ -888,267 +806,306 @@
         <span>Kanso</span>
       </a>
       <div class="nav-links">
+        <a href="#cinema-stage">Experience</a>
+        <a href="#specs">Specs</a>
         <a href="#features">Features</a>
-        <a href="#tablets">Phones &amp; Tablets</a>
         <a href="#compare">Why Free?</a>
         <a href="#faq">FAQ</a>
       </div>
-      <button type="button" class="nav-cta" data-open-download>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Download Free
-      </button>
+      <div class="nav-right">
+        <button type="button" class="audio-pill" id="nav-audio-btn" title="Listen to live synthesized Pink Noise">
+          <span id="nav-audio-dot">&#9654;</span>
+          <span class="label">Pink Noise</span>
+        </button>
+        <button type="button" class="nav-dl" data-open-download>
+          Download Free
+        </button>
+      </div>
     </nav>
   </div>
 
-  <!-- HERO SECTION -->
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow hero-anim">
-            <span class="eyebrow-dot"></span>
-            <span>100% Free Forever &bull; Phones &amp; Student Tablets</span>
-          </div>
-          <h1 class="hero-anim">
-            Block distracting apps.
-            <em>Reclaim 3+ hours a day.</em>
-          </h1>
-          <p class="hero-sub hero-anim">
-            Stop Instagram Reels, YouTube Shorts, and mindless phone opens without losing DMs or study lectures. Everything paid focus apps lock behind ₹999/year — free from Day 1.
-          </p>
-          <div class="hero-actions hero-anim">
-            <button type="button" class="btn-primary" data-open-download>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Download for Android &mdash; Free
-            </button>
-            <a href="#features" class="btn-ghost">
-              See How It Works &darr;
-            </a>
-          </div>
-          <div class="hero-trust hero-anim">
-            <span><b>2.1 MB</b> Lightweight APK</span>
-            <span>&bull;</span>
-            <span><b>Android 8.0–15+</b></span>
-            <span>&bull;</span>
-            <span><b>Zero Ads</b> &amp; No Login</span>
-          </div>
-        </div>
+  <!-- Right-Edge Act Indicator -->
+  <div class="act-rail visible" id="act-rail" aria-label="Scroll Story Acts">
+    <button type="button" class="act-dot-btn active" data-act="0"><span class="lbl">The Noise</span><span class="dot"></span></button>
+    <button type="button" class="act-dot-btn" data-act="1"><span class="lbl">Shield</span><span class="dot"></span></button>
+    <button type="button" class="act-dot-btn" data-act="2"><span class="lbl">3D Engine</span><span class="dot"></span></button>
+    <button type="button" class="act-dot-btn" data-act="3"><span class="lbl">Tablet Mode</span><span class="dot"></span></button>
+    <button type="button" class="act-dot-btn" data-act="4"><span class="lbl">₹0 Forever</span><span class="dot"></span></button>
+  </div>
 
-        <!-- Animated Dual Device Hero Stage -->
-        <div class="hero-stage" aria-hidden="true">
-          <div class="hero-glow-ring"></div>
+  <!-- =======================================================================
+       5-ACT CONTINUOUS SCROLL-SCRUBBED 3D PRODUCT CINEMA
+  ======================================================================= -->
+  <section class="cinema-stage" id="cinema-stage">
+    <canvas id="cinema-canvas" aria-hidden="true"></canvas>
+    <div class="cinema-aura" id="cinema-aura"></div>
 
-          <!-- Phone: Full-Screen Reels Shield -->
-          <div class="device-phone-hero" id="hero-phone">
-            <div class="phone-radial"></div>
-            <div class="phone-notch"></div>
-            <div class="shield-pill">KANSO SHIELD &bull; REELS BLOCKED</div>
+    <!-- Morphing Headlines -->
+    <div class="cinema-headlines">
+      <div class="act-title act-1-title" id="title-1">
+        <div class="act-kicker" style="color:var(--coral);">01 &bull; The Endless Scroll</div>
+        <h1>Your phone wasn&rsquo;t built <em>for focus.</em></h1>
+      </div>
+      <div class="act-title" id="title-2">
+        <div class="act-kicker">02 &bull; Surgical Shield</div>
+        <h2>Until you put <em>a shield</em> around it.</h2>
+      </div>
+      <div class="act-title" id="title-3">
+        <div class="act-kicker" style="color:var(--teal);">03 &bull; Zero-Lag Protection</div>
+        <h2>Blocks the scroll. <em>Keeps what matters.</em></h2>
+      </div>
+      <div class="act-title" id="title-4">
+        <div class="act-kicker" style="color:var(--indigo);">04 &bull; Phones &amp; 8"&ndash;11" Student Tablets</div>
+        <h2>One calm studio, <em>any screen.</em></h2>
+      </div>
+      <div class="act-title" id="title-5">
+        <div class="act-kicker">05 &bull; Zero Paywalls. Zero Ads.</div>
+        <h2>Everything Pro. <em>₹0 forever.</em></h2>
+      </div>
+    </div>
 
-            <div class="komo-svg-wrap">
-              <svg width="112" height="112" viewBox="0 0 140 140" fill="none">
-                <circle cx="70" cy="72" r="58" stroke="#4ADE80" stroke-opacity="0.22" stroke-width="1.8"/>
-                <circle cx="70" cy="72" r="46" fill="#4ADE80" fill-opacity="0.08" stroke="#4ADE80" stroke-opacity="0.6" stroke-width="2"/>
-                <path d="M70 43V32" stroke="#4ADE80" stroke-width="3" stroke-linecap="round"/>
-                <path d="M70 35C72 22 86 22 84 32C80 38 74 37 70 35Z" fill="#4ADE80"/>
+    <!-- Center 3D Hardware & Layers World -->
+    <div class="perspective-world">
+      <!-- Act 2 Concentric Shield Rings -->
+      <div class="shield-burst-ring" id="ring-1"></div>
+      <div class="shield-burst-ring" id="ring-2"></div>
+      <div class="shield-burst-ring" id="ring-3"></div>
+
+      <!-- Act 1 Orbiting Chaos Cards (Blast outward on scroll) -->
+      <div class="chaos-card chaos-1" id="chaos-1"><span class="chaos-dot"></span>Instagram &bull; 14 Reels</div>
+      <div class="chaos-card chaos-2" id="chaos-2"><span class="chaos-dot"></span>YouTube Shorts &bull; 48m</div>
+      <div class="chaos-card chaos-3" id="chaos-3"><span class="chaos-dot"></span>2h 47m lost today</div>
+      <div class="chaos-card chaos-4" id="chaos-4"><span class="chaos-dot"></span>Focus broken &times;11</div>
+      <div class="chaos-card chaos-5" id="chaos-5"><span class="chaos-dot"></span>Pay ₹999/yr to lock?</div>
+      <div class="chaos-card chaos-6" id="chaos-6"><span class="chaos-dot"></span>Midnight scroll loop</div>
+
+      <!-- Act 3 Exploded Architecture Callouts -->
+      <div class="callout-box callout-1" id="callout-1">
+        <div style="font-size:0.7rem;font-weight:700;color:var(--teal);letter-spacing:0.06em;">LAYER 1 &bull; ON-DEVICE ENGINE</div>
+        <div style="font-size:0.86rem;font-weight:700;margin-top:2px;">&lt;50 ms Accessibility + Local DNS</div>
+        <div style="font-size:0.76rem;color:var(--muted);">Detects Reels, Shorts &amp; sites locally. Zero cloud snooping.</div>
+      </div>
+      <div class="callout-box callout-2" id="callout-2">
+        <div style="font-size:0.7rem;font-weight:700;color:var(--sage);letter-spacing:0.06em;">LAYER 2 &bull; SURGICAL FILTER</div>
+        <div style="font-size:0.86rem;font-weight:700;margin-top:2px;">Reels Blocked &bull; DMs &amp; Lectures Safe</div>
+        <div style="font-size:0.76rem;color:var(--muted);">Cuts short-form feeds without locking out real work.</div>
+      </div>
+      <div class="callout-box callout-3" id="callout-3">
+        <div style="font-size:0.7rem;font-weight:700;color:var(--amber);letter-spacing:0.06em;">LAYER 3 &bull; STRICT TIMER</div>
+        <div style="font-size:0.86rem;font-weight:700;margin-top:2px;">Auto-Resumes at 00:00</div>
+        <div style="font-size:0.76rem;color:var(--muted);">Tamper-proof while active, unlocks instantly when done.</div>
+      </div>
+
+      <!-- THE 3D HERO DEVICE -->
+      <div class="hero-device" id="hero-device">
+        <div class="device-bezel-inner" id="device-inner">
+          <div class="device-dynamic-island" id="dynamic-island"></div>
+
+          <!-- Act 1 Screen: Chaotic Feed -->
+          <div class="screen-chaos" id="screen-chaos">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.72rem;color:#F87171;font-weight:700;">
+              <span>REELS FEED</span>
+              <span class="tnum">01:42 AM</span>
+            </div>
+            <div class="reel-mock-card">
+              <div style="font-size:0.72rem;color:rgba(255,255,255,0.6);">Infinite Scroll #27</div>
+              <div class="reel-play-tri">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#F87171"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </div>
+              <div>
+                <div style="height:8px;width:72%;border-radius:4px;background:rgba(255,255,255,0.18);margin-bottom:6px;"></div>
+                <div style="height:8px;width:46%;border-radius:4px;background:rgba(255,255,255,0.1);"></div>
+              </div>
+            </div>
+            <div style="text-align:center;font-size:0.72rem;color:#94A0B8;">Swipe up for next clip&hellip;</div>
+          </div>
+
+          <!-- Act 2 Screen: Kanso Full-Screen Obsidian Shield -->
+          <div class="screen-shield" id="screen-shield">
+            <span class="pill-badge">KANSO SHIELD &bull; REELS BLOCKED</span>
+            <div style="text-align:center;">
+              <svg width="104" height="104" viewBox="0 0 140 140" fill="none" style="display:block;margin:0 auto 10px;">
+                <circle cx="70" cy="72" r="56" stroke="#4ADE80" stroke-opacity="0.28" stroke-width="1.6"/>
+                <circle cx="70" cy="72" r="44" fill="#4ADE80" fill-opacity="0.1" stroke="#4ADE80" stroke-width="2"/>
+                <path d="M70 43V31" stroke="#4ADE80" stroke-width="3" stroke-linecap="round"/>
+                <path d="M70 34C72 21 86 22 84 32C80 38 74 37 70 34Z" fill="#4ADE80"/>
                 <rect x="40" y="45" width="60" height="52" rx="25" fill="#18202C" stroke="#334155" stroke-width="2"/>
                 <path d="M52 70Q57 64 62 70M78 70Q83 64 88 70" stroke="#4ADE80" stroke-width="3.2" stroke-linecap="round"/>
                 <path d="M64 81Q70 85 76 81" stroke="#94A0B8" stroke-width="2.2" stroke-linecap="round"/>
               </svg>
+              <div style="font-size:1.15rem;font-weight:800;letter-spacing:-0.02em;margin-bottom:6px;">Instagram Reels blocked</div>
+              <div style="display:inline-block;padding:4px 12px;border-radius:999px;background:#12151C;border:1px solid #252B38;color:#CBD5E1;font-size:0.68rem;font-weight:600;">4 blocked today &bull; In flow</div>
             </div>
-
-            <div style="text-align:center;">
-              <div style="font-size:1.18rem;font-weight:800;letter-spacing:-0.02em;margin-bottom:8px;">Instagram Reels blocked</div>
-              <div style="display:inline-block;padding:4px 12px;border-radius:999px;background:#12151C;border:1px solid #252B38;color:#CBD5E1;font-size:0.7rem;font-weight:600;">4 blocked today &bull; Staying in flow</div>
-            </div>
-
-            <div style="width:100%;display:flex;flex-direction:column;gap:8px;">
-              <div class="mock-cta-green">Back to Focus</div>
-              <div class="mock-cta-ghost">Stay on Instagram (No Reels)</div>
+            <div style="width:100%;display:flex;flex-direction:column;gap:7px;">
+              <div style="padding:11px;border-radius:999px;background:#4ADE80;color:#04210F;font-size:0.78rem;font-weight:700;text-align:center;">Back to Focus</div>
+              <div style="padding:9px;border-radius:999px;background:#12151C;border:1px solid #252B38;color:#CBD5E1;font-size:0.7rem;font-weight:600;text-align:center;">Stay on Instagram (No Reels)</div>
             </div>
           </div>
 
-          <!-- Tilted Landscape Student Tablet Desk Clock -->
-          <div class="device-tablet-mini" id="hero-tablet">
+          <!-- Act 3 Exploded 3D Glassmorphic Layers -->
+          <div class="layer-stack" id="layer-stack">
+            <div class="layer-plane layer-1" id="layer-1">
+              <div style="font-size:0.68rem;font-weight:700;color:var(--teal);">ON-DEVICE ENGINE</div>
+              <div style="font-size:0.9rem;font-weight:700;">&lt;50 ms Accessibility + DNS</div>
+              <div style="font-size:0.7rem;color:var(--muted);">TTL=0 &bull; Zero telemetry</div>
+            </div>
+            <div class="layer-plane layer-2" id="layer-2">
+              <div style="font-size:0.68rem;font-weight:700;color:var(--sage);">SURGICAL FILTER</div>
+              <div style="font-size:0.9rem;font-weight:700;">Reels ✕ &bull; DMs &amp; Lectures ✓</div>
+              <div style="font-size:0.7rem;color:var(--muted);">YouTube &amp; Browser Study Mode</div>
+            </div>
+            <div class="layer-plane layer-3" id="layer-3">
+              <div style="font-size:0.68rem;font-weight:700;color:var(--amber);">STRICT TIMER</div>
+              <div class="tnum" style="font-size:1.3rem;font-weight:800;font-family:var(--mono);">01:14:22</div>
+              <div style="font-size:0.7rem;color:var(--muted);">Unlocks cleanly at 00:00</div>
+            </div>
+          </div>
+
+          <!-- Act 4 & 5 Screen: 10" Landscape Student Tablet Desk Mode -->
+          <div class="screen-tablet" id="screen-tablet">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span style="font-size:0.65rem;font-weight:700;color:#4ADE80;letter-spacing:0.08em;">TABLET DESK MODE</span>
-              <span style="font-size:0.65rem;color:#94A0B8;">Pink Noise ON</span>
+              <span style="font-size:0.68rem;font-weight:700;color:var(--sage);letter-spacing:0.08em;">KANSO DESK MODE &bull; STUDENT TABLET</span>
+              <span style="font-size:0.68rem;color:var(--muted);">AMOLED Pure Black</span>
             </div>
-            <div style="text-align:center;">
-              <div class="tnum" id="hero-live-timer" style="font-size:2.4rem;font-weight:800;letter-spacing:-0.04em;line-height:1;">24:58</div>
-              <div style="font-size:0.72rem;color:#4ADE80;font-weight:600;margin-top:4px;">ORGANIC CHEMISTRY &bull; STRICT</div>
+            <div class="tablet-split">
+              <div style="text-align:center;">
+                <div class="tnum" id="tablet-live-timer" style="font-size:3.1rem;font-weight:800;letter-spacing:-0.04em;line-height:1;">24:58</div>
+                <div style="font-size:0.74rem;color:var(--indigo);font-weight:700;margin-top:6px;">PHYSICS &bull; POMODORO 2/4</div>
+                <div style="display:flex;justify-content:center;gap:6px;margin-top:10px;">
+                  <span style="width:7px;height:7px;border-radius:50%;background:var(--sage);"></span>
+                  <span style="width:7px;height:7px;border-radius:50%;background:var(--sage);"></span>
+                  <span style="width:7px;height:7px;border-radius:50%;background:#252B38;"></span>
+                  <span style="width:7px;height:7px;border-radius:50%;background:#252B38;"></span>
+                </div>
+              </div>
+              <div style="padding:14px;border-radius:18px;background:rgba(18,21,28,0.88);border:1px solid var(--border);display:flex;flex-direction:column;gap:9px;">
+                <div style="font-size:0.74rem;font-weight:700;color:var(--text);">7-Ch DSP Soundscape</div>
+                <div><div style="display:flex;justify-content:space-between;font-size:0.66rem;color:var(--muted);margin-bottom:3px;"><span>Pink Noise</span><span>70%</span></div><div style="height:5px;border-radius:999px;background:#1B202B;"><div style="width:70%;height:100%;border-radius:999px;background:var(--sage);"></div></div></div>
+                <div><div style="display:flex;justify-content:space-between;font-size:0.66rem;color:var(--muted);margin-bottom:3px;"><span>40 Hz Binaural</span><span>55%</span></div><div style="height:5px;border-radius:999px;background:#1B202B;"><div style="width:55%;height:100%;border-radius:999px;background:var(--indigo);"></div></div></div>
+                <div><div style="display:flex;justify-content:space-between;font-size:0.66rem;color:var(--muted);margin-bottom:3px;"><span>Gentle Rain</span><span>45%</span></div><div style="height:5px;border-radius:999px;background:#1B202B;"><div style="width:45%;height:100%;border-radius:999px;background:var(--teal);"></div></div></div>
+              </div>
             </div>
-            <div style="display:flex;justify-content:center;gap:6px;">
-              <span style="width:7px;height:7px;border-radius:50%;background:#4ADE80;"></span>
-              <span style="width:7px;height:7px;border-radius:50%;background:#4ADE80;"></span>
-              <span style="width:7px;height:7px;border-radius:50%;background:#252B38;"></span>
-              <span style="width:7px;height:7px;border-radius:50%;background:#252B38;"></span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SCROLL-SCRUBBED EDITORIAL STATEMENT -->
-  <section class="statement-section">
-    <div class="wrap">
-      <div class="statement-box">
-        <p class="statement-text" id="scrub-statement">
-          4 to 6 hours vanish every day into reflex opens and infinite short-form feeds. Real focus shouldn't cost ₹999 a year.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- GSAP PINNED SHOWCASE TABS -->
-  <section class="showcase-section" id="features">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="section-tag">Every Tool Included Free</span>
-        <h2>Here&rsquo;s how Kanso gets your focus back</h2>
-        <p>Scroll or click any feature to watch how Kanso replaces endless scrolling with calm, distraction-free study.</p>
-      </div>
-
-      <div class="showcase-pinned-wrap" id="showcase-pinned">
-        <!-- Left Interactive Tabs -->
-        <div class="tabs-list" id="showcase-tabs" role="tablist">
-          <button type="button" class="tab-item active" data-tab="0" style="--tab-accent:#4ADE80;" role="tab" aria-selected="true">
-            <span class="tab-progress"></span>
-            <div class="tab-kicker">01 &bull; Reels &amp; Shorts Guard</div>
-            <div class="tab-title">Block Reels &amp; Shorts. Keep DMs.</div>
-            <div class="tab-desc">Intercepts Instagram Reels, YouTube Shorts, TikTok, and Spotlight in under 50 ms with a calm full-screen shield &mdash; while keeping messages and search usable.</div>
-          </button>
-
-          <button type="button" class="tab-item" data-tab="1" style="--tab-accent:#FBBF24;" role="tab" aria-selected="false">
-            <span class="tab-progress"></span>
-            <div class="tab-kicker">02 &bull; Strict Mode Lock</div>
-            <div class="tab-title">No way out until you&rsquo;re done</div>
-            <div class="tab-desc">Lock distracting apps, prevent Settings or clock tampering, and auto-resume every app the instant your focus timer completes.</div>
-          </button>
-
-          <button type="button" class="tab-item" data-tab="2" style="--tab-accent:#2DD4BF;" role="tab" aria-selected="false">
-            <span class="tab-progress"></span>
-            <div class="tab-kicker">03 &bull; YouTube Study Mode</div>
-            <div class="tab-title">Keep YouTube for learning</div>
-            <div class="tab-desc">Hides the addictive Home feed and Shorts shelf while keeping Search, Subscriptions, and whitelisted lecture channels open.</div>
-          </button>
-
-          <button type="button" class="tab-item" data-tab="3" style="--tab-accent:#818CF8;" role="tab" aria-selected="false">
-            <span class="tab-progress"></span>
-            <div class="tab-kicker">04 &bull; Pomodoro &amp; Tablet Desk Mode</div>
-            <div class="tab-title">Focus in rounds, rest on time</div>
-            <div class="tab-desc">Custom Pomodoro intervals, subject tags, Auto-DND, and a pure AMOLED Desk Mode built for phones and 8"&ndash;11" student tablets.</div>
-          </button>
-
-          <button type="button" class="tab-item" data-tab="4" style="--tab-accent:#4ADE80;" role="tab" aria-selected="false">
-            <span class="tab-progress"></span>
-            <div class="tab-kicker">05 &bull; On-Device Soundscape Studio</div>
-            <div class="tab-title">Science-backed focus sound</div>
-            <div class="tab-desc">Mix 7 real-time procedural channels &mdash; Pink Noise, Brown Noise, 40 Hz Binaural Beats, Rain &amp; Lo-Fi Drone &mdash; with zero internet needed.</div>
-          </button>
-
-          <button type="button" class="tab-item" data-tab="5" style="--tab-accent:#F87171;" role="tab" aria-selected="false">
-            <span class="tab-progress"></span>
-            <div class="tab-kicker">06 &bull; On-Device DNS &amp; Web Guard</div>
-            <div class="tab-title">Browse with a purpose</div>
-            <div class="tab-desc">Local on-device DNS filtering blocks adult &amp; distraction sites across browsers with zero remote VPN servers and zero data tracking.</div>
-          </button>
-        </div>
-
-        <!-- Right Morphing Device Stage -->
-        <div class="stage-container" id="stage-container">
-          <div class="stage-device" id="stage-device">
-            <div class="stage-screen" id="stage-screen">
-              <!-- Populated dynamically by JS -->
+            <div style="display:flex;justify-content:space-between;font-size:0.68rem;color:var(--dim);">
+              <span>Apps auto-blocked while active</span>
+              <span>Resumes at 00:00</span>
             </div>
           </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Scroll Cue -> Final Act 5 CTA -->
+    <div class="cinema-footer">
+      <div class="scroll-cue" id="scroll-cue">
+        <span>Scroll to unwrap Kanso</span>
+        <span>&darr;</span>
+      </div>
+      <div class="act5-cta-row" id="act5-cta">
+        <button type="button" class="btn-primary" data-open-download>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Kanso &mdash; Free (2.1 MB)
+        </button>
+        <button type="button" class="btn-ghost" id="cinema-audio-btn">
+          &#9654; Preview Pink Noise
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIANT SPEC NUMBERS -->
+  <section class="specs-band" id="specs">
+    <div class="wrap">
+      <div class="specs-grid">
+        <div class="spec-box reveal-up">
+          <div class="spec-val tnum">&lt;50 ms</div>
+          <div class="spec-lbl">Push-based Reels &amp; app interception</div>
+        </div>
+        <div class="spec-box reveal-up">
+          <div class="spec-val tnum">2.1 MB</div>
+          <div class="spec-lbl">Universal APK for Android 8.0&ndash;15+</div>
+        </div>
+        <div class="spec-box reveal-up">
+          <div class="spec-val tnum">7-Ch</div>
+          <div class="spec-lbl">Real-time on-device DSP soundscapes</div>
+        </div>
+        <div class="spec-box reveal-up">
+          <div class="spec-val tnum">₹0</div>
+          <div class="spec-lbl">Forever. Zero ads, zero login walls</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PHONES & INDIAN STUDENT TABLETS BENTO -->
-  <section class="bento-section" id="tablets">
+  <!-- FEATURE GRID -->
+  <section class="section" id="features">
     <div class="wrap">
       <div class="section-head">
-        <span class="section-tag">Adaptive Design</span>
-        <h2>Built for your phone &amp; student tablet</h2>
-        <p>Whether you study on a compact phone or an 8"&ndash;11" tablet on your desk, Kanso adapts automatically.</p>
+        <span class="tag">Built Like A Flagship</span>
+        <h2>Every Regain Pro feature, unlocked</h2>
+        <p>Designed to protect your attention without slowing down your phone or nagging you for a credit card.</p>
       </div>
-
-      <div class="bento-grid">
-        <div class="bento-card wide reveal-card">
-          <div class="bento-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="8" y1="4" x2="8" y2="20"/></svg>
-          </div>
-          <h3>Adaptive Tablet Navigation &amp; Landscape Desk Mode</h3>
-          <p>Transforms automatically from a thumb-zone bottom bar on phones to a side navigation rail and 2-pane workspace on tablets &mdash; plus a pure-black Desk Clock mode for propped-up study sessions.</p>
-          <div class="chip-row">
-            <span class="chip">Samsung Galaxy Tab</span>
-            <span class="chip">Xiaomi Pad</span>
-            <span class="chip">Lenovo &amp; Govt Student Tabs</span>
-            <span class="chip">OnePlus Pad</span>
-          </div>
+      <div class="feature-grid">
+        <div class="f-card reveal-up">
+          <span class="f-tag">Short-Form Shield</span>
+          <h3>Reels, Shorts &amp; Spotlight</h3>
+          <p>Cut Instagram Reels, YouTube Shorts, TikTok, Snapchat Spotlight, and Facebook Reels while keeping messages, search, and profiles usable.</p>
         </div>
-
-        <div class="bento-card narrow reveal-card">
-          <div class="bento-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
-          </div>
-          <h3>Split-Screen Accurate Insights</h3>
-          <p>Watching a lecture alongside PDF notes in split-screen? Kanso merges overlapping foreground windows so dual-pane studying never double-counts your screen time.</p>
+        <div class="f-card reveal-up">
+          <span class="f-tag">Timer Lock</span>
+          <h3>Blocks Now, Resumes at 00:00</h3>
+          <p>Starting a Pomodoro or Countdown locks distracting apps automatically and restores full access the millisecond your timer completes.</p>
         </div>
-
-        <div class="bento-card narrow reveal-card">
-          <div class="bento-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <h3>100% On-Device Privacy</h3>
-          <p>Zero accounts, zero analytics SDKs, zero ads. Your app usage, strict locks, and schedules never leave your phone or tablet.</p>
+        <div class="f-card reveal-up">
+          <span class="f-tag">Learning Mode</span>
+          <h3>YouTube &amp; Browser Study Mode</h3>
+          <p>Hides YouTube&rsquo;s algorithm feed and Shorts shelf while allowing Search, Subscriptions, and whitelisted lecture channels.</p>
         </div>
-
-        <div class="bento-card wide reveal-card">
-          <div class="bento-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          </div>
-          <h3>Featherlight 2.1 MB &amp; OEM Survival Guides</h3>
-          <p>Small enough to download in seconds on mobile data, supporting Android 8.0 through 15+. Includes built-in Xiaomi HyperOS, Samsung One UI, Vivo, and OnePlus background survival checklists so your shield never stops after one session.</p>
+        <div class="f-card reveal-up">
+          <span class="f-tag">Student Tablets</span>
+          <h3>8"&ndash;11" Tablet Adaptive UI</h3>
+          <p>Switches cleanly from phone bottom tabs to tablet NavigationRail, 2-pane landscape Desk Mode, and split-screen accurate screen time.</p>
+        </div>
+        <div class="f-card reveal-up">
+          <span class="f-tag">Zero Audio Bloat</span>
+          <h3>Procedural Focus Sound</h3>
+          <p>Synthesizes White, Pink, and Brown noise, Gentle Rain, Lo-Fi Drone, and 40 Hz Binaural Beats on-device at 44.1 kHz with zero downloads.</p>
+        </div>
+        <div class="f-card reveal-up">
+          <span class="f-tag">Local DNS Shield</span>
+          <h3>Website &amp; Adult Blocker</h3>
+          <p>On-device UDP/53 DNS filter blocks adult and distraction sites across browsers with zero remote VPN servers and zero ad-network clutter.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- FREE VS PAID COMPARISON -->
-  <section class="compare-section" id="compare">
+  <section class="section" id="compare">
     <div class="wrap">
       <div class="section-head">
-        <span class="section-tag">Zero Paywalls</span>
-        <h2>Every Pro feature. ₹0 forever.</h2>
-        <p>Stop hitting paywalls right when you try to turn on Strict Mode or Reels blocking.</p>
+        <span class="tag">Why Pay To Focus?</span>
+        <h2>Same power. ₹0 forever.</h2>
       </div>
-
       <div class="compare-grid">
-        <div class="compare-card reveal-card">
-          <div style="font-size:0.85rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;">Typical Paid Focus Apps</div>
-          <div class="compare-price tnum" style="color:var(--coral);">₹299–₹999<span style="font-size:1rem;font-weight:500;color:var(--text-muted);"> / year</span></div>
+        <div class="compare-card reveal-up">
+          <div style="font-size:0.78rem;font-weight:700;letter-spacing:0.08em;color:var(--dim);">TYPICAL PAID APPS</div>
+          <div class="tnum" style="font-size:2.1rem;font-weight:800;color:var(--coral);margin:6px 0 4px;">₹299–₹999<span style="font-size:0.95rem;font-weight:500;color:var(--dim);"> / yr</span></div>
           <ul class="compare-list">
-            <li><span style="color:var(--coral);">&times;</span> Reels &amp; Shorts blocker locked behind Pro</li>
-            <li><span style="color:var(--coral);">&times;</span> Strict Mode &amp; YouTube Study Mode paywalled</li>
-            <li><span style="color:var(--coral);">&times;</span> Custom Pomodoro intervals &amp; schedules capped</li>
+            <li><span style="color:var(--coral);">&times;</span> Reels &amp; Shorts blocker behind paywall</li>
+            <li><span style="color:var(--coral);">&times;</span> Strict Mode &amp; YouTube Study gated</li>
             <li><span style="color:var(--coral);">&times;</span> Focus music &amp; AMOLED themes locked</li>
-            <li><span style="color:var(--coral);">&times;</span> Constant upgrade popups &amp; login walls</li>
+            <li><span style="color:var(--coral);">&times;</span> Schedule limits &amp; upsell popups</li>
           </ul>
         </div>
-
-        <div class="compare-card kanso-win reveal-card">
-          <div style="font-size:0.85rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.08em;">Kanso for Android</div>
-          <div class="compare-price tnum" style="color:var(--accent);">₹0<span style="font-size:1rem;font-weight:500;color:var(--text-secondary);"> forever</span></div>
-          <ul class="compare-list" style="color:var(--text-primary);">
-            <li><span style="color:var(--accent);">&check;</span> Full-screen Reels, Shorts, TikTok &amp; Spotlight shield</li>
-            <li><span style="color:var(--accent);">&check;</span> Strict Mode + automatic Focus Timer unblocking</li>
-            <li><span style="color:var(--accent);">&check;</span> YouTube Study Mode &amp; Browser Study allowlists</li>
-            <li><span style="color:var(--accent);">&check;</span> 7-channel on-device Pink, Rain &amp; 40 Hz audio</li>
-            <li><span style="color:var(--accent);">&check;</span> Unlimited schedules, themes, and local insights</li>
+        <div class="compare-card win reveal-up">
+          <div style="font-size:0.78rem;font-weight:700;letter-spacing:0.08em;color:var(--sage);">KANSO FOR ANDROID</div>
+          <div class="tnum" style="font-size:2.1rem;font-weight:800;color:var(--sage);margin:6px 0 4px;">₹0<span style="font-size:0.95rem;font-weight:500;color:var(--muted);"> forever</span></div>
+          <ul class="compare-list" style="color:var(--text);">
+            <li><span style="color:var(--sage);">&check;</span> Full-screen Reels, Shorts &amp; Spotlight shield</li>
+            <li><span style="color:var(--sage);">&check;</span> Strict Mode + instant timer-end resume</li>
+            <li><span style="color:var(--sage);">&check;</span> 7-channel procedural soundscapes &amp; themes</li>
+            <li><span style="color:var(--sage);">&check;</span> Unlimited schedules &amp; 100% local privacy</li>
           </ul>
         </div>
       </div>
@@ -1156,44 +1113,25 @@
   </section>
 
   <!-- FAQ -->
-  <section class="faq-section" id="faq">
+  <section class="section" id="faq">
     <div class="wrap">
       <div class="section-head">
-        <span class="section-tag">Questions, Answered</span>
-        <h2>Simple, honest answers</h2>
+        <span class="tag">FAQ</span>
+        <h2>Questions, answered</h2>
       </div>
-
       <div class="faq-list">
         <div class="faq-item">
           <button type="button" class="faq-q"><span>Is Kanso really 100% free with no hidden trial?</span><span class="faq-plus">+</span></button>
-          <div class="faq-a"><div class="faq-a-inner">Yes. Every feature &mdash; Reels &amp; Shorts blocking, Strict Mode, YouTube Study Mode, unlimited schedules, procedural focus audio, AMOLED themes, and insights &mdash; is completely free with zero ads, zero paywalls, and no account required.</div></div>
+          <div class="faq-a"><div class="faq-a-inner">Yes. Every feature &mdash; Reels &amp; Shorts blocking, Strict Mode, YouTube Study Mode, unlimited schedules, procedural focus audio, AMOLED themes, and insights &mdash; is free with zero ads, zero subscriptions, and no account required.</div></div>
         </div>
         <div class="faq-item">
-          <button type="button" class="faq-q"><span>Why does Android 13&ndash;15 show &ldquo;Restricted setting&rdquo; for direct APK installs?</span><span class="faq-plus">+</span></button>
-          <div class="faq-a"><div class="faq-a-inner">Google restricts Accessibility on apps downloaded directly from a web browser. It takes 15 seconds once: tap <b>OK</b> on the popup &rarr; open <b>App Info &rarr; (&vellip;) &rarr; Allow restricted settings</b> &rarr; turn on Accessibility. (Once we launch on Google Play, this extra step disappears automatically.)</div></div>
+          <button type="button" class="faq-q"><span>Why does Android 13&ndash;15 show &ldquo;Restricted setting&rdquo; on direct APK installs?</span><span class="faq-plus">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner">Android protects Accessibility toggles on browser-downloaded APKs. Tap <b>OK</b> on the popup &rarr; open <b>App Info &rarr; (&vellip;) &rarr; Allow restricted settings</b> &rarr; turn Accessibility ON. Once Kanso launches on the Google Play Store, this extra step disappears automatically.</div></div>
         </div>
         <div class="faq-item">
           <button type="button" class="faq-q"><span>Does Kanso read my messages, passwords, or browsing history?</span><span class="faq-plus">+</span></button>
-          <div class="faq-a"><div class="faq-a-inner">Never. All detection happens 100% locally on your device solely to spot blocked apps, short-form feeds, or blocked websites. Kanso includes zero ad SDKs and zero third-party analytics.</div></div>
+          <div class="faq-a"><div class="faq-a-inner">Never. Detection happens 100% locally on your device solely to intercept blocked apps or short-form feeds. Zero ad SDKs, zero analytics, zero cloud data collection.</div></div>
         </div>
-        <div class="faq-item">
-          <button type="button" class="faq-q"><span>Will it work on my Samsung phone or government student tablet?</span><span class="faq-plus">+</span></button>
-          <div class="faq-a"><div class="faq-a-inner">Yes! Kanso ships as a tiny 2.1 MB universal APK supporting Android 8.0 through Android 15+ across both 64-bit and 32-bit phones and 8"&ndash;11" tablets in portrait and landscape.</div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FINAL CTA -->
-  <section class="final-cta">
-    <div class="wrap">
-      <div class="final-cta-box reveal-card">
-        <h2>Ready to take back your time?</h2>
-        <p>Download Kanso in 2 seconds. Zero signups, zero credit cards, zero distractions.</p>
-        <button type="button" class="btn-primary" data-open-download>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Download Kanso for Android
-        </button>
       </div>
     </div>
   </section>
@@ -1203,412 +1141,336 @@
       <div>&copy; 2026 Kanso &bull; Focus without friction.</div>
       <div class="footer-links">
         <button type="button" class="link-btn" id="open-privacy-btn">Privacy Policy</button>
-        <a id="footer-releases-link" href="https://github.com/TROCK3338/kanso-site/releases/latest" target="_blank" rel="noopener">Releases</a>
-        <a id="footer-sha-link" href="https://github.com/TROCK3338/kanso-site/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener">SHA-256</a>
+        <a href="https://github.com/TROCK3338/kanso-site/releases/latest" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/TROCK3338/kanso-site/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener">SHA-256</a>
       </div>
     </div>
   </footer>
 
   <!-- DOWNLOAD & QR MODAL -->
-  <div class="modal-backdrop" id="download-modal" role="dialog" aria-modal="true" aria-labelledby="dl-modal-title">
+  <div class="modal-backdrop" id="download-modal" role="dialog" aria-modal="true" aria-labelledby="dl-title">
     <div class="modal-card">
       <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
-      <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.08em;color:var(--accent);text-transform:uppercase;">Direct Android Install</div>
-      <h3 id="dl-modal-title" style="margin:6px 0 6px;font-size:1.5rem;font-weight:800;letter-spacing:-0.02em;">Download Kanso</h3>
-      <p style="margin:0 0 18px;color:var(--text-secondary);font-size:0.9rem;">
-        Universal APK for Android 8.0&ndash;15+ phones &amp; student tablets &bull; <span id="dl-version-label" class="tnum" style="color:var(--text-primary);font-weight:600;">v1.0.1 (2.1 MB)</span>
+      <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;color:var(--sage);text-transform:uppercase;">Direct Android Download</div>
+      <h3 id="dl-title" style="margin:6px 0 6px;font-size:1.45rem;font-weight:800;">Download Kanso</h3>
+      <p style="margin:0 0 16px;color:var(--muted);font-size:0.88rem;">
+        Universal APK for Android 8.0&ndash;15+ phones &amp; student tablets &bull; <span id="dl-ver" class="tnum" style="color:var(--text);font-weight:600;">v1.0.1 (2.1 MB)</span>
       </p>
-
-      <a id="modal-apk-btn" href="https://github.com/TROCK3338/kanso-site/releases/latest/download/kanso-direct-universal-release.apk" class="btn-primary" style="width:100%;justify-content:center;text-align:center;">
-        Download APK Now
-      </a>
-
-      <div class="qr-box" id="modal-qr-box" aria-label="QR Code to download Kanso APK"></div>
-      <p style="margin:0 0 14px;text-align:center;color:var(--text-muted);font-size:0.8rem;">
-        Scan with your phone or tablet camera to download directly
-      </p>
-
-      <a id="modal-obtainium-btn" href="https://github.com/ImranR98/Obtainium" target="_blank" rel="noopener" class="btn-ghost" style="width:100%;justify-content:center;font-size:0.86rem;padding:12px 16px;">
-        Auto-Update via Obtainium &rarr;
-      </a>
-
-      <div class="modal-meta">
-        <span>Release key: CN=Kanso</span>
-        <a id="modal-sha-link" href="https://github.com/TROCK3338/kanso-site/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener" style="color:var(--accent);">Verify SHA-256 &nearr;</a>
-      </div>
+      <a id="modal-apk-btn" href="https://github.com/TROCK3338/kanso-site/releases/latest/download/kanso-direct-universal-release.apk" class="btn-primary" style="width:100%;justify-content:center;">Download APK Now</a>
+      <div class="qr-box" id="modal-qr-box" aria-label="QR Code to download Kanso"></div>
+      <p style="margin:0 0 14px;text-align:center;color:var(--dim);font-size:0.78rem;">Scan with your phone or student tablet camera</p>
+      <a id="modal-obt-btn" href="https://github.com/ImranR98/Obtainium" target="_blank" rel="noopener" class="btn-ghost" style="width:100%;justify-content:center;font-size:0.84rem;padding:11px;">Auto-Update via Obtainium &rarr;</a>
     </div>
   </div>
 
   <!-- PRIVACY MODAL (#privacy) -->
-  <div class="modal-backdrop" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="priv-modal-title">
-    <div class="modal-card" style="max-width:560px;">
+  <div class="modal-backdrop" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="priv-title">
+    <div class="modal-card" style="max-width:540px;">
       <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
-      <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.08em;color:var(--accent);text-transform:uppercase;">Local-First Guarantee</div>
-      <h3 id="priv-modal-title" style="margin:6px 0 14px;font-size:1.45rem;font-weight:800;">Kanso Privacy Policy</h3>
-      <div style="color:var(--text-secondary);font-size:0.9rem;display:flex;flex-direction:column;gap:12px;">
-        <p style="margin:0;"><b style="color:var(--text-primary);">Zero Data Collection:</b> Kanso collects no personal data, usage history, keystrokes, messages, or device identifiers. Everything stays locally in your device&rsquo;s SQLite/DataStore storage.</p>
-        <p style="margin:0;"><b style="color:var(--text-primary);">Accessibility Service:</b> Used exclusively on-device to detect when a blocked app, distracting browser domain, or short-form video feed (Shorts/Reels) opens so your Shield can appear. Kanso never reads passwords, messages, or form inputs.</p>
-        <p style="margin:0;"><b style="color:var(--text-primary);">Usage Access &amp; Optional Local VPN:</b> Usage stats are computed locally on-device. When DNS Shield is enabled, Kanso creates a strictly local VPN interface to block selected adult/distraction domains without routing traffic through external servers or blocking third-party ads.</p>
-        <p style="margin:0;"><b style="color:var(--text-primary);">Zero Ads &amp; Trackers:</b> Kanso contains zero advertising SDKs and zero third-party analytics.</p>
+      <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;color:var(--sage);text-transform:uppercase;">Local-First Privacy</div>
+      <h3 id="priv-title" style="margin:6px 0 12px;font-size:1.45rem;font-weight:800;">Kanso Privacy Policy</h3>
+      <div style="color:var(--muted);font-size:0.9rem;display:flex;flex-direction:column;gap:11px;">
+        <p style="margin:0;"><b style="color:var(--text);">Zero Data Collection:</b> All screen-time stats, schedules, and rules stay 100% locally in your device&rsquo;s SQLite/DataStore storage.</p>
+        <p style="margin:0;"><b style="color:var(--text);">Accessibility Service:</b> Used exclusively on-device to detect blocked apps, distracting URLs, or Reels/Shorts feeds. Kanso never reads passwords, messages, or keystrokes.</p>
+        <p style="margin:0;"><b style="color:var(--text);">Local DNS Shield:</b> Optional VPN interface runs strictly on-device with zero remote servers and zero ad-blocking.</p>
       </div>
     </div>
   </div>
 
-  <!-- GSAP & ScrollTrigger CDN -->
+  <!-- GSAP, ScrollTrigger & Lenis Smooth Scroll -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 
   <script>
     (function () {
       'use strict';
 
       // -----------------------------------------------------------------------
-      // 1. Live Hero Clock Tick
+      // 1. Live Ticking Tablet Desk Timer
       // -----------------------------------------------------------------------
-      var heroSeconds = 24 * 60 + 58;
-      var heroTimerEl = document.getElementById('hero-live-timer');
+      var secsLeft = 24 * 60 + 58;
+      var tabletTimerEl = document.getElementById('tablet-live-timer');
       setInterval(function () {
-        heroSeconds = heroSeconds > 1 ? heroSeconds - 1 : 25 * 60;
-        var m = String(Math.floor(heroSeconds / 60)).padStart(2, '0');
-        var s = String(heroSeconds % 60).padStart(2, '0');
-        if (heroTimerEl) heroTimerEl.textContent = m + ':' + s;
+        secsLeft = secsLeft > 1 ? secsLeft - 1 : 25 * 60;
+        var m = String(Math.floor(secsLeft / 60)).padStart(2, '0');
+        var s = String(secsLeft % 60).padStart(2, '0');
+        if (tabletTimerEl) tabletTimerEl.textContent = m + ':' + s;
       }, 1000);
 
       // -----------------------------------------------------------------------
-      // 2. Real-Time Web Audio Pink Noise + Gentle Rain Preview (Tab 5)
+      // 2. Ambient Canvas (Particles -> Flowing Calm Sine Waves across Acts)
       // -----------------------------------------------------------------------
-      var audioCtx = null;
-      var audioNode = null;
-      var audioGain = null;
-      var isPreviewPlaying = false;
+      var cinemaProgress = 0;
+      var canvas = document.getElementById('cinema-canvas');
+      var ctx = canvas ? canvas.getContext('2d') : null;
+      var particles = [];
+      for (var p = 0; p < 36; p++) {
+        particles.push({
+          x: Math.random(),
+          y: Math.random(),
+          vx: (Math.random() - 0.5) * 0.00045,
+          vy: (Math.random() - 0.5) * 0.00045,
+          r: 1 + Math.random() * 1.8
+        });
+      }
 
-      function toggleSoundPreview() {
-        if (isPreviewPlaying) {
-          stopSoundPreview();
+      function resizeCanvas() {
+        if (!canvas) return;
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      var phase = 0;
+      function drawBackdrop() {
+        if (ctx && canvas) {
+          var w = window.innerWidth;
+          var h = window.innerHeight;
+          ctx.clearRect(0, 0, w, h);
+
+          // Particle intensity fades as focus arrives, waves emerge in Acts 4 & 5
+          var noiseAlpha = Math.max(0.06, 0.34 - cinemaProgress * 0.25);
+          var isCalm = cinemaProgress > 0.22;
+          ctx.fillStyle = isCalm ? 'rgba(74, 222, 128, ' + noiseAlpha + ')' : 'rgba(248, 113, 113, ' + noiseAlpha + ')';
+          for (var i = 0; i < particles.length; i++) {
+            var pt = particles[i];
+            pt.x = (pt.x + pt.vx + 1) % 1;
+            pt.y = (pt.y + pt.vy + 1) % 1;
+            ctx.beginPath();
+            ctx.arc(pt.x * w, pt.y * h, pt.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          if (cinemaProgress > 0.55) {
+            var waveAlpha = Math.min(0.28, (cinemaProgress - 0.55) * 0.7);
+            for (var wave = 0; wave < 3; wave++) {
+              ctx.beginPath();
+              ctx.strokeStyle = wave === 0
+                ? 'rgba(74, 222, 128, ' + waveAlpha + ')'
+                : (wave === 1 ? 'rgba(129, 140, 248, ' + (waveAlpha * 0.85) + ')' : 'rgba(45, 212, 191, ' + (waveAlpha * 0.7) + ')');
+              ctx.lineWidth = 1.5;
+              for (var x = 0; x <= w; x += 14) {
+                var yOff = Math.sin(x * 0.006 + phase + wave * 1.4) * (24 + wave * 12) +
+                  Math.cos(x * 0.011 - phase * 0.7) * 10;
+                var py = h * 0.62 + yOff;
+                if (x === 0) ctx.moveTo(x, py);
+                else ctx.lineTo(x, py);
+              }
+              ctx.stroke();
+            }
+          }
+          phase += 0.018;
+        }
+        requestAnimationFrame(drawBackdrop);
+      }
+      requestAnimationFrame(drawBackdrop);
+
+      // -----------------------------------------------------------------------
+      // 3. Real-Time Web Audio Pink Noise Preview
+      // -----------------------------------------------------------------------
+      var audioCtx = null, audioNode = null, audioGain = null, isPlaying = false;
+      function toggleAudio() {
+        if (isPlaying) {
+          if (audioNode) { try { audioNode.stop(); } catch (_) {} audioNode = null; }
+          isPlaying = false;
+          syncAudioUi();
           return;
         }
         try {
-          var AudioContextCtor = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextCtor) return;
-          if (!audioCtx) audioCtx = new AudioContextCtor();
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
           if (audioCtx.state === 'suspended') audioCtx.resume();
-
-          var bufferSize = 2 * audioCtx.sampleRate;
-          var buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-          var out = buffer.getChannelData(0);
+          var len = 2 * audioCtx.sampleRate;
+          var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+          var out = buf.getChannelData(0);
           var b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-          for (var i = 0; i < bufferSize; i++) {
-            var white = Math.random() * 2 - 1;
-            b0 = 0.99886 * b0 + white * 0.0555179;
-            b1 = 0.99332 * b1 + white * 0.0750759;
-            b2 = 0.96900 * b2 + white * 0.1538520;
-            b3 = 0.86650 * b3 + white * 0.3104856;
-            b4 = 0.55000 * b4 + white * 0.5329522;
-            b5 = -0.7616 * b5 - white * 0.0168980;
-            out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.045;
-            b6 = white * 0.115926;
+          for (var i = 0; i < len; i++) {
+            var w = Math.random() * 2 - 1;
+            b0 = 0.99886 * b0 + w * 0.0555179;
+            b1 = 0.99332 * b1 + w * 0.0750759;
+            b2 = 0.96900 * b2 + w * 0.1538520;
+            b3 = 0.86650 * b3 + w * 0.3104856;
+            b4 = 0.55000 * b4 + w * 0.5329522;
+            b5 = -0.7616 * b5 - w * 0.0168980;
+            out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.045;
+            b6 = w * 0.115926;
           }
-
           audioNode = audioCtx.createBufferSource();
-          audioNode.buffer = buffer;
+          audioNode.buffer = buf;
           audioNode.loop = true;
-
           audioGain = audioCtx.createGain();
           audioGain.gain.setValueAtTime(0.01, audioCtx.currentTime);
-          audioGain.gain.exponentialRampToValueAtTime(0.6, audioCtx.currentTime + 0.5);
-
+          audioGain.gain.exponentialRampToValueAtTime(0.6, audioCtx.currentTime + 0.45);
           audioNode.connect(audioGain);
           audioGain.connect(audioCtx.destination);
           audioNode.start();
-          isPreviewPlaying = true;
-          updateAudioPreviewUi();
+          isPlaying = true;
+          syncAudioUi();
         } catch (_) {}
       }
 
-      function stopSoundPreview() {
-        if (audioNode) {
-          try { audioNode.stop(); } catch (_) {}
-          audioNode = null;
-        }
-        isPreviewPlaying = false;
-        updateAudioPreviewUi();
+      function syncAudioUi() {
+        var navBtn = document.getElementById('nav-audio-btn');
+        var navDot = document.getElementById('nav-audio-dot');
+        var cinBtn = document.getElementById('cinema-audio-btn');
+        if (navBtn) navBtn.classList.toggle('playing', isPlaying);
+        if (navDot) navDot.innerHTML = isPlaying ? '&#10074;&#10074;' : '&#9654;';
+        if (cinBtn) cinBtn.innerHTML = isPlaying ? '&#10074;&#10074; Pause Pink Noise' : '&#9654; Preview Pink Noise';
       }
 
-      function updateAudioPreviewUi() {
-        var btn = document.getElementById('sound-preview-btn');
-        var eq = document.getElementById('sound-eq-bars');
-        if (btn) {
-          btn.textContent = isPreviewPlaying ? '⏸ Pause Live Pink Noise' : '▶ Play Live Pink Noise';
-        }
-        if (eq) {
-          if (isPreviewPlaying) eq.classList.add('eq-playing');
-          else eq.classList.remove('eq-playing');
-        }
+      var navAudioBtn = document.getElementById('nav-audio-btn');
+      var cinAudioBtn = document.getElementById('cinema-audio-btn');
+      if (navAudioBtn) navAudioBtn.addEventListener('click', toggleAudio);
+      if (cinAudioBtn) cinAudioBtn.addEventListener('click', toggleAudio);
+
+      // -----------------------------------------------------------------------
+      // 4. Lenis + GSAP ScrollTrigger 5-Act Continuous Cinema
+      // -----------------------------------------------------------------------
+      var lenis = null;
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var actDots = Array.prototype.slice.call(document.querySelectorAll('.act-dot-btn'));
+
+      function updateActRail(progress) {
+        var idx = Math.min(4, Math.max(0, Math.floor(progress * 5)));
+        actDots.forEach(function (dot, i) { dot.classList.toggle('active', i === idx); });
       }
 
-      // -----------------------------------------------------------------------
-      // 3. GSAP Showcase Tabs Data & Morphing Device Stage
-      // -----------------------------------------------------------------------
-      var tabSpecs = [
-        {
-          accent: '#4ADE80',
-          glow: 'radial-gradient(circle at 50% 35%, rgba(74, 222, 128, 0.18), rgba(16, 19, 26, 0.88) 68%)',
-          wide: false,
-          html: function () {
-            return '' +
-              '<div style="text-align:center;"><span class="shield-pill">KANSO SHIELD &bull; SHORTS BLOCKED</span></div>' +
-              '<div style="text-align:center;padding:12px 0;">' +
-                '<div style="width:78px;height:78px;margin:0 auto 14px;border-radius:50%;background:rgba(74,222,128,0.12);border:2px solid #4ADE80;display:grid;place-items:center;">' +
-                  '<svg width="42" height="42" viewBox="0 0 60 60" fill="none"><path d="M30 16V8" stroke="#4ADE80" stroke-width="2.5" stroke-linecap="round"/><path d="M30 11C32 4 42 5 40 11C37 15 33 14 30 11Z" fill="#4ADE80"/><rect x="11" y="17" width="38" height="32" rx="15" fill="#18202C" stroke="#334155" stroke-width="2"/><path d="M19 32Q22 28 25 32M35 32Q38 28 41 32" stroke="#4ADE80" stroke-width="2.5" stroke-linecap="round"/></svg>' +
-                '</div>' +
-                '<div style="font-size:1.25rem;font-weight:800;letter-spacing:-0.02em;margin-bottom:8px;">YouTube Shorts blocked</div>' +
-                '<div style="display:inline-block;padding:4px 12px;border-radius:999px;background:#12151C;border:1px solid #252B38;color:#CBD5E1;font-size:0.72rem;font-weight:600;">12 blocked today &bull; Staying in flow</div>' +
-              '</div>' +
-              '<div style="display:flex;flex-direction:column;gap:8px;">' +
-                '<div class="mock-cta-green">Back to Focus</div>' +
-                '<div class="mock-cta-ghost">Stay on YouTube (No Shorts)</div>' +
-              '</div>';
-          }
-        },
-        {
-          accent: '#FBBF24',
-          glow: 'radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.16), rgba(16, 19, 26, 0.88) 68%)',
-          wide: false,
-          html: function () {
-            return '' +
-              '<div style="text-align:center;"><span class="shield-pill" style="color:#FBBF24;background:rgba(251,191,36,0.12);border-color:rgba(251,191,36,0.38);">STRICT MODE LOCKED</span></div>' +
-              '<div style="text-align:center;">' +
-                '<div style="font-size:1.25rem;font-weight:800;margin-bottom:8px;">Instagram is paused</div>' +
-                '<p style="margin:0 0 18px;font-size:0.8rem;color:#94A0B8;">Blocked during Focus Session &mdash; resumes automatically when your timer ends.</p>' +
-                '<div class="tnum" style="display:inline-block;padding:12px 22px;border-radius:16px;background:#12151C;border:1px solid #252B38;font-family:var(--font-mono);font-size:1.15rem;font-weight:700;color:#F5F7FA;">01:14:22 left</div>' +
-              '</div>' +
-              '<div style="display:flex;flex-direction:column;gap:8px;">' +
-                '<div class="mock-cta-green">Return to Focus</div>' +
-                '<div style="text-align:center;font-size:0.7rem;color:#5F6B82;">Settings &amp; uninstall tamper guard active</div>' +
-              '</div>';
-          }
-        },
-        {
-          accent: '#2DD4BF',
-          glow: 'radial-gradient(circle at 50% 35%, rgba(45, 212, 191, 0.16), rgba(16, 19, 26, 0.88) 68%)',
-          wide: false,
-          html: function () {
-            return '' +
-              '<div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-weight:700;font-size:0.85rem;">YouTube Study Mode</span><span style="padding:3px 10px;border-radius:999px;background:rgba(45,212,191,0.15);color:#2DD4BF;font-size:0.68rem;font-weight:700;">ACTIVE</span></div>' +
-              '<div style="display:flex;flex-direction:column;gap:10px;">' +
-                '<div style="padding:12px;border-radius:14px;background:#12151C;border:1px solid #252B38;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:0.8rem;font-weight:600;">Home Feed &amp; Shorts</span><span style="font-size:0.7rem;color:#F87171;font-weight:700;">HIDDEN</span></div>' +
-                '<div style="padding:12px;border-radius:14px;background:#12151C;border:1px solid rgba(45,212,191,0.35);display:flex;justify-content:space-between;align-items:center;"><span style="font-size:0.8rem;font-weight:600;">Search &amp; Subscriptions</span><span style="font-size:0.7rem;color:#2DD4BF;font-weight:700;">ALLOWED</span></div>' +
-                '<div style="padding:12px;border-radius:14px;background:#12151C;border:1px solid #252B38;"><div style="font-size:0.72rem;color:#94A0B8;margin-bottom:6px;">Study Channels Allowed</div><div style="display:flex;gap:6px;flex-wrap:wrap;"><span style="padding:3px 8px;border-radius:999px;background:#1B202B;font-size:0.68rem;">MIT OCW</span><span style="padding:3px 8px;border-radius:999px;background:#1B202B;font-size:0.68rem;">PhysicsWallah</span><span style="padding:3px 8px;border-radius:999px;background:#1B202B;font-size:0.68rem;">Khan Academy</span></div></div>' +
-              '</div>' +
-              '<div style="text-align:center;font-size:0.74rem;color:#94A0B8;">Watch full lectures with zero rabbit holes</div>';
-          }
-        },
-        {
-          accent: '#818CF8',
-          glow: 'radial-gradient(circle at 50% 35%, rgba(129, 140, 248, 0.18), rgba(16, 19, 26, 0.88) 68%)',
-          wide: true,
-          html: function () {
-            return '' +
-              '<div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:0.72rem;font-weight:700;color:#818CF8;letter-spacing:0.08em;">10" STUDENT TABLET &bull; DESK MODE</span><span style="font-size:0.72rem;color:#94A0B8;">Auto-DND ON</span></div>' +
-              '<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;">' +
-                '<div style="text-align:center;">' +
-                  '<div class="tnum" style="font-size:3rem;font-weight:800;letter-spacing:-0.04em;line-height:1;">50:00</div>' +
-                  '<div style="font-size:0.78rem;color:#818CF8;font-weight:700;margin-top:6px;">POMODORO &bull; CYCLE 2/4</div>' +
-                '</div>' +
-                '<div style="padding:14px;border-radius:16px;background:#12151C;border:1px solid #252B38;display:flex;flex-direction:column;gap:8px;">' +
-                  '<div style="font-size:0.78rem;font-weight:700;">Session Protection</div>' +
-                  '<div style="font-size:0.72rem;color:#4ADE80;">&check; Social apps auto-locked</div>' +
-                  '<div style="font-size:0.72rem;color:#4ADE80;">&check; Unlocks automatically at 00:00</div>' +
-                  '<div style="font-size:0.72rem;color:#94A0B8;">&bull; Subject tag: Physics</div>' +
-                '</div>' +
-              '</div>' +
-              '<div style="text-align:center;font-size:0.74rem;color:#5F6B82;">Pure #000000 AMOLED pixels save battery on desk stands</div>';
-          }
-        },
-        {
-          accent: '#4ADE80',
-          glow: 'radial-gradient(circle at 50% 35%, rgba(74, 222, 128, 0.18), rgba(16, 19, 26, 0.88) 68%)',
-          wide: false,
-          html: function () {
-            return '' +
-              '<div style="display:flex;justify-content:space-between;align-items:center;">' +
-                '<span style="font-weight:800;font-size:0.95rem;">DSP Soundscape</span>' +
-                '<div class="eq-bars" id="sound-eq-bars"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>' +
-              '</div>' +
-              '<div style="display:flex;flex-direction:column;gap:11px;">' +
-                '<div><div style="display:flex;justify-content:space-between;font-size:0.74rem;margin-bottom:5px;"><span>Pink Noise</span><span style="color:#4ADE80;">70%</span></div><div style="height:6px;border-radius:999px;background:#1B202B;"><div style="width:70%;height:100%;border-radius:999px;background:#4ADE80;"></div></div></div>' +
-                '<div><div style="display:flex;justify-content:space-between;font-size:0.74rem;margin-bottom:5px;"><span>Gentle Rain</span><span style="color:#2DD4BF;">45%</span></div><div style="height:6px;border-radius:999px;background:#1B202B;"><div style="width:45%;height:100%;border-radius:999px;background:#2DD4BF;"></div></div></div>' +
-                '<div><div style="display:flex;justify-content:space-between;font-size:0.74rem;margin-bottom:5px;"><span>40 Hz Binaural</span><span style="color:#818CF8;">55%</span></div><div style="height:6px;border-radius:999px;background:#1B202B;"><div style="width:55%;height:100%;border-radius:999px;background:#818CF8;"></div></div></div>' +
-                '<div><div style="display:flex;justify-content:space-between;font-size:0.74rem;margin-bottom:5px;"><span>Lo-Fi Drone</span><span style="color:#FBBF24;">35%</span></div><div style="height:6px;border-radius:999px;background:#1B202B;"><div style="width:35%;height:100%;border-radius:999px;background:#FBBF24;"></div></div></div>' +
-              '</div>' +
-              '<button type="button" id="sound-preview-btn" class="mock-cta-green" style="border:none;">' + (isPreviewPlaying ? '⏸ Pause Live Pink Noise' : '▶ Play Live Pink Noise') + '</button>';
-          }
-        },
-        {
-          accent: '#F87171',
-          glow: 'radial-gradient(circle at 50% 35%, rgba(248, 113, 113, 0.16), rgba(16, 19, 26, 0.88) 68%)',
-          wide: false,
-          html: function () {
-            return '' +
-              '<div style="text-align:center;"><span class="shield-pill" style="color:#F87171;background:rgba(248,113,113,0.12);border-color:rgba(248,113,113,0.38);">ON-DEVICE DNS SHIELD</span></div>' +
-              '<div style="display:flex;flex-direction:column;gap:10px;">' +
-                '<div style="padding:12px;border-radius:14px;background:#12151C;border:1px solid #252B38;"><div style="font-size:0.8rem;font-weight:700;">Adult &amp; Distraction Block</div><div style="font-size:0.72rem;color:#94A0B8;margin-top:2px;">Local UDP/53 sinkhole &bull; TTL = 0</div></div>' +
-                '<div style="padding:12px;border-radius:14px;background:#12151C;border:1px solid #252B38;"><div style="font-size:0.8rem;font-weight:700;">Browser Study Allowlist</div><div style="font-size:0.72rem;color:#4ADE80;margin-top:2px;">Only khanacademy.org, scholar, docs</div></div>' +
-              '</div>' +
-              '<div style="text-align:center;font-size:0.74rem;color:#94A0B8;">Zero remote VPN servers. Works across Chrome, Brave, Samsung Internet &amp; Edge.</div>';
-          }
-        }
-      ];
-
-      var activeTabIdx = -1;
-      var stageDevice = document.getElementById('stage-device');
-      var stageScreen = document.getElementById('stage-screen');
-      var stageContainer = document.getElementById('stage-container');
-      var orb1 = document.getElementById('ambient-orb-1');
-      var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.tab-item'));
-
-      function setActiveTab(idx, animate) {
-        if (idx === activeTabIdx || idx < 0 || idx >= tabSpecs.length) return;
-        activeTabIdx = idx;
-        var spec = tabSpecs[idx];
-
-        tabButtons.forEach(function (btn, i) {
-          var isAct = i === idx;
-          btn.classList.toggle('active', isAct);
-          btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
-        });
-
-        if (stageContainer) stageContainer.style.background = spec.glow;
-        if (orb1) orb1.style.background = 'radial-gradient(circle, ' + spec.accent + '42, transparent 70%)';
-
-        if (stageDevice) {
-          stageDevice.classList.toggle('tablet-wide', !!spec.wide);
-        }
-
-        if (stageScreen) {
-          stageScreen.innerHTML = spec.html();
-          var previewBtn = document.getElementById('sound-preview-btn');
-          if (previewBtn) previewBtn.addEventListener('click', toggleSoundPreview);
-          updateAudioPreviewUi();
-
-          if (animate && window.gsap) {
-            gsap.fromTo(stageScreen, { opacity: 0, y: 14, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: 'power2.out' });
-          }
-        }
-      }
-
-      tabButtons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var idx = parseInt(btn.getAttribute('data-tab') || '0', 10);
-          setActiveTab(idx, true);
-        });
-      });
-
-      setActiveTab(0, false);
-
-      // -----------------------------------------------------------------------
-      // 4. GSAP + ScrollTrigger Choreography
-      // -----------------------------------------------------------------------
-      var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
+      if (window.gsap && window.ScrollTrigger && !prefersReduced) {
         gsap.registerPlugin(ScrollTrigger);
 
-        // Hero entrance
-        gsap.from('.hero-anim', {
-          y: 26,
-          opacity: 0,
-          duration: 0.85,
-          stagger: 0.1,
-          ease: 'power3.out'
-        });
-
-        gsap.from('#hero-phone', {
-          y: 36,
-          opacity: 0,
-          duration: 1,
-          delay: 0.25,
-          ease: 'power3.out'
-        });
-
-        gsap.from('#hero-tablet', {
-          x: 40,
-          opacity: 0,
-          duration: 1,
-          delay: 0.4,
-          ease: 'power3.out'
-        });
-
-        // Subtle Hero Parallax on Scroll
-        gsap.to('#hero-phone', {
-          y: -28,
-          scrollTrigger: {
-            trigger: '.hero',
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true
-          }
-        });
-        gsap.to('#hero-tablet', {
-          y: -52,
-          scrollTrigger: {
-            trigger: '.hero',
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true
-          }
-        });
-
-        // Word-by-word scrubbed editorial statement
-        var stmtEl = document.getElementById('scrub-statement');
-        if (stmtEl) {
-          var rawWords = stmtEl.textContent.trim().split(/\s+/);
-          var accentWords = { '₹999': true, 'year.': true, 'focus': true, '4': true, '6': true };
-          stmtEl.innerHTML = rawWords.map(function (w) {
-            var cls = accentWords[w] ? 'word accent-word' : 'word';
-            return '<span class="' + cls + '">' + w + '</span>';
-          }).join(' ');
-
-          gsap.from('#scrub-statement .word', {
-            opacity: 0.18,
-            stagger: 0.08,
-            scrollTrigger: {
-              trigger: '.statement-section',
-              start: 'top 78%',
-              end: 'bottom 52%',
-              scrub: 0.6
-            }
-          });
+        if (window.Lenis) {
+          lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+          lenis.on('scroll', ScrollTrigger.update);
+          gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+          gsap.ticker.lagSmoothing(0);
         }
 
-        // Desktop GSAP Pinned Showcase Tabs
-        ScrollTrigger.matchMedia({
-          '(min-width: 961px)': function () {
-            ScrollTrigger.create({
-              trigger: '#showcase-pinned',
-              start: 'top 14%',
-              end: '+=1500',
-              pin: true,
-              scrub: 0.3,
-              onUpdate: function (self) {
-                var idx = Math.min(tabSpecs.length - 1, Math.floor(self.progress * tabSpecs.length));
-                setActiveTab(idx, true);
-              }
-            });
+        var isCompact = window.innerWidth < 680;
+        var tabletW = isCompact ? Math.min(344, window.innerWidth - 28) : 500;
+        var tabletH = isCompact ? 236 : 318;
+        var z1 = isCompact ? 28 : 48;
+        var z2 = isCompact ? 56 : 98;
+        var z3 = isCompact ? 86 : 150;
+
+        var tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '#cinema-stage',
+            start: 'top top',
+            end: '+=4600',
+            pin: true,
+            scrub: 0.85,
+            onUpdate: function (self) {
+              cinemaProgress = self.progress;
+              updateActRail(self.progress);
+              var act5El = document.getElementById('act5-cta');
+              if (act5El) act5El.classList.toggle('interactive', self.progress > 0.82);
+            },
+            onLeave: function () {
+              var rail = document.getElementById('act-rail');
+              if (rail) rail.classList.remove('visible');
+            },
+            onEnterBack: function () {
+              var rail = document.getElementById('act-rail');
+              if (rail) rail.classList.add('visible');
+            }
           }
         });
 
-        // Staggered Bento / Comparison / CTA reveals
-        gsap.utils.toArray('.reveal-card').forEach(function (card) {
-          gsap.from(card, {
-            y: 30,
+        // ACT 1 -> ACT 2 (0.0 -> 2.2): Chaos Blasts Out, Emerald Shield Wipes Over Feed
+        tl.to('#scroll-cue', { opacity: 0, y: 12, duration: 0.4 }, 0)
+          .to('#title-1', { opacity: 0, y: -24, duration: 0.6 }, 0.6)
+          .to('#title-2', { opacity: 1, y: 0, duration: 0.7 }, 1.0)
+          .to('#cinema-aura', { background: 'radial-gradient(circle, rgba(74, 222, 128, 0.24) 0%, rgba(0, 0, 0, 0) 68%)', duration: 1.0 }, 0.8)
+          .to('#chaos-1', { x: -460, y: -260, rotation: -32, scale: 0.6, opacity: 0, duration: 1.3 }, 0.4)
+          .to('#chaos-2', { x: 460, y: -240, rotation: 28, scale: 0.6, opacity: 0, duration: 1.3 }, 0.4)
+          .to('#chaos-3', { x: -520, y: 20, rotation: 22, scale: 0.55, opacity: 0, duration: 1.3 }, 0.45)
+          .to('#chaos-4', { x: 520, y: 40, rotation: -24, scale: 0.55, opacity: 0, duration: 1.3 }, 0.45)
+          .to('#chaos-5', { x: -420, y: 280, rotation: -25, scale: 0.6, opacity: 0, duration: 1.3 }, 0.5)
+          .to('#chaos-6', { x: 430, y: 270, rotation: 30, scale: 0.6, opacity: 0, duration: 1.3 }, 0.5)
+          .to('#ring-1', { scale: 2.3, opacity: 0.85, duration: 0.7 }, 0.7)
+          .to('#ring-1', { scale: 3.6, opacity: 0, duration: 0.8 }, 1.4)
+          .to('#ring-2', { scale: 2.0, opacity: 0.7, duration: 0.7 }, 0.9)
+          .to('#ring-2', { scale: 3.1, opacity: 0, duration: 0.8 }, 1.6)
+          .to('#ring-3', { scale: 1.7, opacity: 0.6, duration: 0.7 }, 1.1)
+          .to('#ring-3', { scale: 2.6, opacity: 0, duration: 0.8 }, 1.8)
+          .to('#screen-shield', { clipPath: 'circle(125% at 50% 50%)', duration: 1.2, ease: 'power2.inOut' }, 0.85);
+
+        // ACT 3 (2.4 -> 4.6): 3D Isometric Tilt & Exploded Architecture Layers
+        tl.to('#title-2', { opacity: 0, y: -24, duration: 0.5 }, 2.3)
+          .to('#title-3', { opacity: 1, y: 0, duration: 0.6 }, 2.65)
+          .to('#cinema-aura', { background: 'radial-gradient(circle, rgba(45, 212, 191, 0.22) 0%, rgba(0, 0, 0, 0) 68%)', duration: 0.8 }, 2.5)
+          .to('#hero-device', {
+            rotateY: isCompact ? -18 : -28,
+            rotateX: 15,
+            rotateZ: -4,
+            x: isCompact ? -10 : -110,
+            scale: 0.92,
+            duration: 1.1,
+            ease: 'power2.inOut'
+          }, 2.4)
+          .to('#layer-stack', { opacity: 1, duration: 0.35 }, 2.75)
+          .to('#layer-1', { z: z1, duration: 1.0, ease: 'power2.out' }, 2.8)
+          .to('#layer-2', { z: z2, duration: 1.0, ease: 'power2.out' }, 2.95)
+          .to('#layer-3', { z: z3, duration: 1.0, ease: 'power2.out' }, 3.1)
+          .to('#callout-1', { opacity: 1, x: -12, duration: 0.55 }, 3.15)
+          .to('#callout-2', { opacity: 1, x: -12, duration: 0.55 }, 3.35)
+          .to('#callout-3', { opacity: 1, x: -12, duration: 0.55 }, 3.55);
+
+        // ACT 4 (4.8 -> 7.0): Layers Collapse & Phone Morphs Into 10" Landscape Student Tablet
+        tl.to(['#callout-1', '#callout-2', '#callout-3'], { opacity: 0, x: 14, duration: 0.45 }, 4.75)
+          .to(['#layer-1', '#layer-2', '#layer-3'], { z: 0, duration: 0.65 }, 4.8)
+          .to('#layer-stack', { opacity: 0, duration: 0.4 }, 5.05)
+          .to('#title-3', { opacity: 0, y: -24, duration: 0.5 }, 4.9)
+          .to('#title-4', { opacity: 1, y: 0, duration: 0.65 }, 5.3)
+          .to('#cinema-aura', { background: 'radial-gradient(circle, rgba(129, 140, 248, 0.24) 0%, rgba(0, 0, 0, 0) 68%)', duration: 1.0 }, 5.2)
+          .to('#hero-device', {
+            rotateY: 0,
+            rotateX: 0,
+            rotateZ: 0,
+            x: 0,
+            scale: 1,
+            width: tabletW,
+            height: tabletH,
+            borderRadius: 28,
+            duration: 1.3,
+            ease: 'power3.inOut'
+          }, 5.1)
+          .to('#device-inner', { borderRadius: 22, duration: 1.3 }, 5.1)
+          .to('#dynamic-island', { opacity: 0, duration: 0.4 }, 5.1)
+          .to('#screen-tablet', { opacity: 1, duration: 0.85 }, 5.6);
+
+        // ACT 5 (7.4 -> 9.2): Everything Pro. ₹0 Forever + Final Interactive CTA
+        tl.to('#title-4', { opacity: 0, y: -24, duration: 0.5 }, 7.3)
+          .to('#title-5', { opacity: 1, y: 0, duration: 0.7 }, 7.65)
+          .to('#cinema-aura', { background: 'radial-gradient(circle, rgba(74, 222, 128, 0.26) 0%, rgba(129, 140, 248, 0.1) 50%, rgba(0, 0, 0, 0) 72%)', duration: 0.9 }, 7.6)
+          .to('#hero-device', { scale: 0.94, y: -12, duration: 0.9 }, 7.6)
+          .to('#act5-cta', { opacity: 1, y: 0, duration: 0.7 }, 7.85);
+
+        // Clickable Act Scrubber Dots
+        var st = tl.scrollTrigger;
+        var actTargets = [0.02, 0.26, 0.48, 0.70, 0.94];
+        actDots.forEach(function (dot, idx) {
+          dot.addEventListener('click', function () {
+            if (!st) return;
+            var y = st.start + (st.end - st.start) * actTargets[idx];
+            if (lenis) lenis.scrollTo(y);
+            else window.scrollTo({ top: y, behavior: 'smooth' });
+          });
+        });
+
+        // Below-cinema reveals
+        gsap.utils.toArray('.reveal-up').forEach(function (el) {
+          gsap.from(el, {
+            y: 28,
             opacity: 0,
             duration: 0.7,
             ease: 'power2.out',
-            scrollTrigger: {
-              trigger: card,
-              start: 'top 86%',
-              once: true
-            }
+            scrollTrigger: { trigger: el, start: 'top 86%', once: true }
           });
         });
       }
@@ -1622,10 +1484,10 @@
         if (!btn || !body) return;
         btn.addEventListener('click', function () {
           var isOpen = item.classList.contains('open');
-          document.querySelectorAll('.faq-item.open').forEach(function (other) {
-            other.classList.remove('open');
-            var ob = other.querySelector('.faq-a');
-            if (ob) ob.style.maxHeight = null;
+          document.querySelectorAll('.faq-item.open').forEach(function (o) {
+            o.classList.remove('open');
+            var b = o.querySelector('.faq-a');
+            if (b) b.style.maxHeight = null;
           });
           if (!isOpen) {
             item.classList.add('open');
@@ -1638,353 +1500,176 @@
       // 6. Pure-JS Offline QR Generator (EC Level M)
       // -----------------------------------------------------------------------
       var QRGen = (function () {
-        var EXP = new Uint8Array(512);
-        var LOG = new Uint8Array(256);
-        (function initGF() {
+        var EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+        (function () {
           var x = 1;
           for (var i = 0; i < 255; i++) {
-            EXP[i] = x;
-            EXP[i + 255] = x;
-            LOG[x] = i;
-            x <<= 1;
-            if (x & 0x100) x ^= 0x11d;
+            EXP[i] = x; EXP[i + 255] = x; LOG[x] = i;
+            x <<= 1; if (x & 0x100) x ^= 0x11d;
           }
         })();
-
-        function gfMul(a, b) {
-          if (a === 0 || b === 0) return 0;
-          return EXP[LOG[a] + LOG[b]];
-        }
-
-        function rsGenerator(ecLen) {
-          var poly = [1];
-          for (var i = 0; i < ecLen; i++) {
-            var next = new Array(poly.length + 1);
-            for (var k = 0; k < next.length; k++) next[k] = 0;
-            var root = EXP[i];
-            for (var j = 0; j < poly.length; j++) {
-              next[j] ^= poly[j];
-              next[j + 1] ^= gfMul(poly[j], root);
-            }
-            poly = next;
+        function gfMul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
+        function rsGen(len) {
+          var p = [1];
+          for (var i = 0; i < len; i++) {
+            var n = new Array(p.length + 1).fill(0), r = EXP[i];
+            for (var j = 0; j < p.length; j++) { n[j] ^= p[j]; n[j + 1] ^= gfMul(p[j], r); }
+            p = n;
           }
-          return poly;
+          return p;
         }
-
-        function rsRemainder(data, ecLen) {
-          var gen = rsGenerator(ecLen);
-          var rem = new Uint8Array(data.length + ecLen);
+        function rsRem(data, len) {
+          var g = rsGen(len), rem = new Uint8Array(data.length + len);
           for (var i = 0; i < data.length; i++) rem[i] = data[i];
           for (var i = 0; i < data.length; i++) {
-            var factor = rem[i];
-            if (factor !== 0) {
-              for (var j = 0; j < gen.length; j++) rem[i + j] ^= gfMul(gen[j], factor);
-            }
+            var f = rem[i];
+            if (f !== 0) for (var j = 0; j < g.length; j++) rem[i + j] ^= gfMul(g[j], f);
           }
           return rem.slice(data.length);
         }
-
-        var VERSION_M = [
-          null,
-          [1, 26, 10, 1, 16, 0, 0],
-          [2, 44, 16, 1, 28, 0, 0],
-          [3, 70, 26, 1, 44, 0, 0],
-          [4, 100, 18, 2, 32, 0, 0],
-          [5, 134, 24, 2, 43, 0, 0],
-          [6, 172, 16, 4, 27, 0, 0],
-          [7, 196, 18, 4, 31, 0, 0],
-          [8, 242, 22, 2, 38, 2, 39],
-          [9, 292, 22, 3, 36, 2, 37],
-          [10, 346, 26, 4, 43, 1, 44],
-          [11, 404, 30, 1, 50, 4, 51],
-          [12, 466, 22, 6, 36, 2, 37]
-        ];
-        var ALIGN_POS = [null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50], [6, 30, 54], [6, 32, 58]];
-
-        function utf8Bytes(str) {
-          return Array.from(new TextEncoder().encode(str));
-        }
-
-        function chooseVersion(byteLen) {
-          for (var v = 1; v < VERSION_M.length; v++) {
-            var spec = VERSION_M[v];
-            var dataCW = spec[3] * spec[4] + spec[5] * spec[6];
-            var headerBits = v <= 9 ? 12 : 20;
-            if (byteLen <= Math.floor((dataCW * 8 - headerBits) / 8)) return v;
+        var VM = [null, [1,26,10,1,16,0,0], [2,44,16,1,28,0,0], [3,70,26,1,44,0,0], [4,100,18,2,32,0,0], [5,134,24,2,43,0,0], [6,172,16,4,27,0,0], [7,196,18,4,31,0,0], [8,242,22,2,38,2,39], [9,292,22,3,36,2,37], [10,346,26,4,43,1,44], [11,404,30,1,50,4,51], [12,466,22,6,36,2,37]];
+        var AP = [null, [], [6,18], [6,22], [6,26], [6,30], [6,34], [6,22,38], [6,24,42], [6,26,46], [6,28,50], [6,30,54], [6,32,58]];
+        function toSvg(text) {
+          var bytes = Array.from(new TextEncoder().encode(text));
+          var ver = -1;
+          for (var v = 1; v < VM.length; v++) {
+            var dcw = VM[v][3] * VM[v][4] + VM[v][5] * VM[v][6];
+            if (bytes.length <= Math.floor((dcw * 8 - (v <= 9 ? 12 : 20)) / 8)) { ver = v; break; }
           }
-          return -1;
-        }
-
-        function buildCodewords(bytes, version) {
-          var spec = VERSION_M[version];
-          var ecPerBlock = spec[2];
-          var g1B = spec[3], g1D = spec[4], g2B = spec[5], g2D = spec[6];
-          var dataCW = g1B * g1D + g2B * g2D;
+          if (ver < 0) return '';
+          var sp = VM[ver], ec = sp[2], g1B = sp[3], g1D = sp[4], g2B = sp[5], g2D = sp[6], dcw = g1B * g1D + g2B * g2D;
           var bits = [];
-          function pushBits(val, len) {
-            for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
-          }
-          pushBits(4, 4);
-          pushBits(bytes.length, version <= 9 ? 8 : 16);
-          for (var i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
-          var term = Math.min(4, dataCW * 8 - bits.length);
-          pushBits(0, term);
+          function pb(val, l) { for (var i = l - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
+          pb(4, 4); pb(bytes.length, ver <= 9 ? 8 : 16);
+          for (var i = 0; i < bytes.length; i++) pb(bytes[i], 8);
+          pb(0, Math.min(4, dcw * 8 - bits.length));
           while (bits.length % 8 !== 0) bits.push(0);
-          var dataBytes = [];
+          var db = [];
           for (var i = 0; i < bits.length; i += 8) {
-            var b = 0;
-            for (var k = 0; k < 8; k++) b = (b << 1) | bits[i + k];
-            dataBytes.push(b);
+            var b = 0; for (var k = 0; k < 8; k++) b = (b << 1) | bits[i + k]; db.push(b);
           }
-          var pad = [0xec, 0x11], pIdx = 0;
-          while (dataBytes.length < dataCW) { dataBytes.push(pad[pIdx & 1]); pIdx++; }
-          var dataBlocks = [], ecBlocks = [], offset = 0;
-          for (var i = 0; i < g1B; i++) {
-            var blk = dataBytes.slice(offset, offset + g1D); offset += g1D;
-            dataBlocks.push(blk); ecBlocks.push(rsRemainder(blk, ecPerBlock));
-          }
-          for (var i = 0; i < g2B; i++) {
-            var blk2 = dataBytes.slice(offset, offset + g2D); offset += g2D;
-            dataBlocks.push(blk2); ecBlocks.push(rsRemainder(blk2, ecPerBlock));
-          }
-          var out = [], maxDataLen = Math.max(g1D, g2D);
-          for (var col = 0; col < maxDataLen; col++) {
-            for (var r = 0; r < dataBlocks.length; r++) if (col < dataBlocks[r].length) out.push(dataBlocks[r][col]);
-          }
-          for (var col = 0; col < ecPerBlock; col++) {
-            for (var r = 0; r < ecBlocks.length; r++) out.push(ecBlocks[r][col]);
-          }
-          return out;
-        }
-
-        function formatBitsM(mask) {
-          var data = mask & 7, rem = data << 10;
-          for (var i = 14; i >= 10; i--) if ((rem >>> i) & 1) rem ^= (0x537 << (i - 10));
-          return ((data << 10) | rem) ^ 0x5412;
-        }
-
-        function versionBits(version) {
-          var rem = version << 12;
-          for (var i = 17; i >= 12; i--) if ((rem >>> i) & 1) rem ^= (0x1f25 << (i - 12));
-          return (version << 12) | rem;
-        }
-
-        function makeBaseMatrix(version) {
-          var size = version * 4 + 17;
-          var grid = new Int8Array(size * size);
-          var reserved = new Uint8Array(size * size);
-          function setFunc(r, c, dark) { grid[r * size + c] = dark ? 1 : 0; reserved[r * size + c] = 1; }
-          function placeFinder(r0, c0) {
+          var pad = [0xec, 0x11], pi = 0;
+          while (db.length < dcw) { db.push(pad[pi & 1]); pi++; }
+          var dBlks = [], eBlks = [], off = 0;
+          for (var i = 0; i < g1B; i++) { var bl = db.slice(off, off + g1D); off += g1D; dBlks.push(bl); eBlks.push(rsRem(bl, ec)); }
+          for (var i = 0; i < g2B; i++) { var b2 = db.slice(off, off + g2D); off += g2D; dBlks.push(b2); eBlks.push(rsRem(b2, ec)); }
+          var cw = [], maxD = Math.max(g1D, g2D);
+          for (var c = 0; c < maxD; c++) for (var r = 0; r < dBlks.length; r++) if (c < dBlks[r].length) cw.push(dBlks[r][c]);
+          for (var c = 0; c < ec; c++) for (var r = 0; r < eBlks.length; r++) cw.push(eBlks[r][c]);
+          var sz = ver * 4 + 17, grid = new Int8Array(sz * sz), res = new Uint8Array(sz * sz);
+          function sf(r, c, d) { grid[r * sz + c] = d ? 1 : 0; res[r * sz + c] = 1; }
+          function pf(r0, c0) {
             for (var dr = -1; dr <= 7; dr++) for (var dc = -1; dc <= 7; dc++) {
               var r = r0 + dr, c = c0 + dc;
-              if (r < 0 || r >= size || c < 0 || c >= size) continue;
-              var inBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
-              var inCore = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
-              var outside = dr === -1 || dr === 7 || dc === -1 || dc === 7;
-              setFunc(r, c, !outside && (inBorder || inCore));
+              if (r < 0 || r >= sz || c < 0 || c >= sz) continue;
+              sf(r, c, !(dr === -1 || dr === 7 || dc === -1 || dc === 7) && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)));
             }
           }
-          placeFinder(0, 0); placeFinder(0, size - 7); placeFinder(size - 7, 0);
-          var pos = ALIGN_POS[version];
+          pf(0, 0); pf(0, sz - 7); pf(sz - 7, 0);
+          var pos = AP[ver];
           for (var i = 0; i < pos.length; i++) for (var j = 0; j < pos.length; j++) {
-            var ar = pos[i], ac = pos[j];
-            if (reserved[ar * size + ac]) continue;
-            for (var dr = -2; dr <= 2; dr++) for (var dc = -2; dc <= 2; dc++) {
-              setFunc(ar + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
-            }
+            var ar = pos[i], ac = pos[j]; if (res[ar * sz + ac]) continue;
+            for (var dr = -2; dr <= 2; dr++) for (var dc = -2; dc <= 2; dc++) sf(ar + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
           }
-          for (var k = 8; k < size - 8; k++) {
-            if (!reserved[6 * size + k]) setFunc(6, k, k % 2 === 0);
-            if (!reserved[k * size + 6]) setFunc(k, 6, k % 2 === 0);
+          for (var k = 8; k < sz - 8; k++) { if (!res[6 * sz + k]) sf(6, k, k % 2 === 0); if (!res[k * sz + 6]) sf(k, 6, k % 2 === 0); }
+          sf(sz - 8, 8, true);
+          for (var k = 0; k <= 8; k++) if (k !== 6) { res[8 * sz + k] = 1; res[k * sz + 8] = 1; }
+          for (var k = 1; k <= 7; k++) res[(sz - k) * sz + 8] = 1;
+          for (var k = 1; k <= 8; k++) res[8 * sz + (sz - k)] = 1;
+          if (ver >= 7) {
+            var rem = ver << 12;
+            for (var i = 17; i >= 12; i--) if ((rem >>> i) & 1) rem ^= (0x1f25 << (i - 12));
+            var vb = (ver << 12) | rem;
+            for (var i = 0; i < 18; i++) { var bt = (vb >>> i) & 1, a = sz - 11 + (i % 3), b = Math.floor(i / 3); sf(a, b, bt === 1); sf(b, a, bt === 1); }
           }
-          setFunc(size - 8, 8, true);
-          for (var k = 0; k <= 8; k++) if (k !== 6) { reserved[8 * size + k] = 1; reserved[k * size + 8] = 1; }
-          for (var k = 1; k <= 7; k++) reserved[(size - k) * size + 8] = 1;
-          for (var k = 1; k <= 8; k++) reserved[8 * size + (size - k)] = 1;
-          if (version >= 7) {
-            var vbits = versionBits(version);
-            for (var i = 0; i < 18; i++) {
-              var bit = (vbits >>> i) & 1, a = size - 11 + (i % 3), b = Math.floor(i / 3);
-              setFunc(a, b, bit === 1); setFunc(b, a, bit === 1);
-            }
-          }
-          return { size: size, grid: grid, reserved: reserved };
-        }
-
-        function placeData(base, codewords) {
-          var size = base.size, grid = new Int8Array(base.grid), reserved = base.reserved;
-          var bitIdx = 0, totalBits = codewords.length * 8, up = true;
-          for (var col = size - 1; col >= 1; col -= 2) {
+          var bi = 0, tb = cw.length * 8, up = true;
+          for (var col = sz - 1; col >= 1; col -= 2) {
             if (col === 6) col--;
-            for (var step = 0; step < size; step++) {
-              var r = up ? (size - 1 - step) : step;
+            for (var st = 0; st < sz; st++) {
+              var r = up ? (sz - 1 - st) : st;
               for (var dx = 0; dx < 2; dx++) {
-                var c = col - dx, idx = r * size + c;
-                if (!reserved[idx]) {
-                  var bit = 0;
-                  if (bitIdx < totalBits) { bit = (codewords[bitIdx >>> 3] >>> (7 - (bitIdx & 7))) & 1; bitIdx++; }
-                  grid[idx] = bit;
-                }
+                var c = col - dx, idx = r * sz + c;
+                if (!res[idx]) { grid[idx] = bi < tb ? ((cw[bi >>> 3] >>> (7 - (bi & 7))) & 1) : 0; bi++; }
               }
             }
             up = !up;
           }
-          return grid;
-        }
-
-        function maskCond(mask, r, c) {
-          switch (mask) {
-            case 0: return ((r + c) & 1) === 0;
-            case 1: return (r & 1) === 0;
-            case 2: return (c % 3) === 0;
-            case 3: return ((r + c) % 3) === 0;
-            case 4: return (((r >> 1) + Math.floor(c / 3)) & 1) === 0;
-            case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
-            case 6: return ((((r * c) % 2) + ((r * c) % 3)) & 1) === 0;
-            case 7: return ((((r + c) & 1) + ((r * c) % 3)) & 1) === 0;
-          }
-          return false;
-        }
-
-        function applyFormatAndMask(base, dataGrid, mask) {
-          var size = base.size, grid = new Int8Array(dataGrid), reserved = base.reserved;
-          for (var r = 0; r < size; r++) for (var c = 0; c < size; c++) {
-            var idx = r * size + c;
-            if (!reserved[idx] && maskCond(mask, r, c)) grid[idx] ^= 1;
-          }
-          var fmt = formatBitsM(mask);
-          var tlCoords = [[8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8], [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]];
-          for (var i = 0; i < 15; i++) {
-            var bit = (fmt >>> (14 - i)) & 1, p = tlCoords[i];
-            grid[p[0] * size + p[1]] = bit;
-            if (i < 7) grid[(size - 1 - i) * size + 8] = bit;
-            else grid[8 * size + (size - 15 + i)] = bit;
-          }
-          return grid;
-        }
-
-        function penaltyScore(grid, size) {
-          var score = 0;
-          for (var r = 0; r < size; r++) {
-            var rc = -1, rl = 0;
-            for (var c = 0; c < size; c++) {
-              var v = grid[r * size + c];
-              if (v === rc) rl++; else { if (rl >= 5) score += 3 + (rl - 5); rc = v; rl = 1; }
-            }
-            if (rl >= 5) score += 3 + (rl - 5);
-          }
-          for (var c = 0; c < size; c++) {
-            var rc = -1, rl = 0;
-            for (var r = 0; r < size; r++) {
-              var v = grid[r * size + c];
-              if (v === rc) rl++; else { if (rl >= 5) score += 3 + (rl - 5); rc = v; rl = 1; }
-            }
-            if (rl >= 5) score += 3 + (rl - 5);
-          }
-          for (var r = 0; r < size - 1; r++) for (var c = 0; c < size - 1; c++) {
-            var v = grid[r * size + c];
-            if (v === grid[r * size + c + 1] && v === grid[(r + 1) * size + c] && v === grid[(r + 1) * size + c + 1]) score += 3;
-          }
-          var dark = 0;
-          for (var i = 0; i < grid.length; i++) if (grid[i]) dark++;
-          score += Math.floor(Math.abs((dark * 100) / grid.length - 50) / 5) * 10;
-          return score;
-        }
-
-        function toSvg(text) {
-          var bytes = utf8Bytes(text);
-          var version = chooseVersion(bytes.length);
-          if (version < 0) return '';
-          var codewords = buildCodewords(bytes, version);
-          var base = makeBaseMatrix(version);
-          var dataGrid = placeData(base, codewords);
-          var bestGrid = null, bestScore = Infinity;
+          var best = null, bestS = Infinity;
           for (var m = 0; m < 8; m++) {
-            var cand = applyFormatAndMask(base, dataGrid, m);
-            var s = penaltyScore(cand, base.size);
-            if (s < bestScore) { bestScore = s; bestGrid = cand; }
+            var g = new Int8Array(grid);
+            for (var r = 0; r < sz; r++) for (var c = 0; c < sz; c++) {
+              var id = r * sz + c;
+              if (!res[id]) {
+                var fl = m === 0 ? ((r + c) & 1) === 0 : m === 1 ? (r & 1) === 0 : m === 2 ? (c % 3) === 0 : m === 3 ? ((r + c) % 3) === 0 : m === 4 ? (((r >> 1) + Math.floor(c / 3)) & 1) === 0 : m === 5 ? ((r * c) % 2) + ((r * c) % 3) === 0 : m === 6 ? ((((r * c) % 2) + ((r * c) % 3)) & 1) === 0 : ((((r + c) & 1) + ((r * c) % 3)) & 1) === 0;
+                if (fl) g[id] ^= 1;
+              }
+            }
+            var rm = (m & 7) << 10;
+            for (var i = 14; i >= 10; i--) if ((rm >>> i) & 1) rm ^= (0x537 << (i - 10));
+            var fmt = (((m & 7) << 10) | rm) ^ 0x5412;
+            var tc = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+            for (var i = 0; i < 15; i++) {
+              var bt = (fmt >>> (14 - i)) & 1, p = tc[i];
+              g[p[0] * sz + p[1]] = bt;
+              if (i < 7) g[(sz - 1 - i) * sz + 8] = bt; else g[8 * sz + (sz - 15 + i)] = bt;
+            }
+            var sc = 0;
+            for (var r = 0; r < sz - 1; r++) for (var c = 0; c < sz - 1; c++) {
+              var v = g[r * sz + c];
+              if (v === g[r * sz + c + 1] && v === g[(r + 1) * sz + c] && v === g[(r + 1) * sz + c + 1]) sc += 3;
+            }
+            if (sc < bestS) { bestS = sc; best = g; }
           }
-          var margin = 4, dim = base.size + margin * 2, parts = [];
-          for (var r = 0; r < base.size; r++) for (var c = 0; c < base.size; c++) {
-            if (bestGrid[r * base.size + c]) parts.push('M' + (c + margin) + ',' + (r + margin) + 'h1v1h-1z');
-          }
-          return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + dim + ' ' + dim + '"><rect width="' + dim + '" height="' + dim + '" fill="#FFFFFF"/><path d="' + parts.join('') + '" fill="#0A0C10"/></svg>';
+          var mg = 4, dm = sz + mg * 2, pts = [];
+          for (var r = 0; r < sz; r++) for (var c = 0; c < sz; c++) if (best[r * sz + c]) pts.push('M' + (c + mg) + ',' + (r + mg) + 'h1v1h-1z');
+          return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + dm + ' ' + dm + '"><rect width="' + dm + '" height="' + dm + '" fill="#FFFFFF"/><path d="' + pts.join('') + '" fill="#0A0C10"/></svg>';
         }
         return { toSvg: toSvg };
       })();
 
       // -----------------------------------------------------------------------
-      // 7. Modals & Live GitHub Release Resolution
+      // 7. Modals & Live GitHub Release Version Resolution
       // -----------------------------------------------------------------------
       var metaEl = document.querySelector('meta[name="kanso-github-repo"]');
       var repo = (metaEl && metaEl.getAttribute('content')) ? metaEl.getAttribute('content').trim() : 'TROCK3338/kanso-site';
-      var directApkUrl = 'https://github.com/' + repo + '/releases/latest/download/kanso-direct-universal-release.apk';
-      var shaUrl = 'https://github.com/' + repo + '/releases/latest/download/SHA256SUMS.txt';
-      var obtainiumUrl = 'obtainium://add/' + encodeURIComponent('https://github.com/' + repo);
-
+      var apkUrl = 'https://github.com/' + repo + '/releases/latest/download/kanso-direct-universal-release.apk';
       var dlModal = document.getElementById('download-modal');
       var privModal = document.getElementById('privacy-modal');
       var qrBox = document.getElementById('modal-qr-box');
-      if (qrBox) qrBox.innerHTML = QRGen.toSvg(directApkUrl);
+      var apkBtn = document.getElementById('modal-apk-btn');
+      var obtBtn = document.getElementById('modal-obt-btn');
+      if (apkBtn) apkBtn.href = apkUrl;
+      if (obtBtn) obtBtn.href = 'obtainium://add/' + encodeURIComponent('https://github.com/' + repo);
+      if (qrBox) qrBox.innerHTML = QRGen.toSvg(apkUrl);
 
-      var modalApkBtn = document.getElementById('modal-apk-btn');
-      var modalShaLink = document.getElementById('modal-sha-link');
-      var modalObtBtn = document.getElementById('modal-obtainium-btn');
-      if (modalApkBtn) modalApkBtn.href = directApkUrl;
-      if (modalShaLink) modalShaLink.href = shaUrl;
-      if (modalObtBtn) modalObtBtn.href = obtainiumUrl;
-
-      function openModal(modal) {
-        if (modal) modal.classList.add('open');
-      }
-      function closeAllModals() {
+      function closeAll() {
         if (dlModal) dlModal.classList.remove('open');
         if (privModal) privModal.classList.remove('open');
       }
-
       document.querySelectorAll('[data-open-download]').forEach(function (el) {
-        el.addEventListener('click', function () {
-          openModal(dlModal);
-        });
+        el.addEventListener('click', function () { if (dlModal) dlModal.classList.add('open'); });
       });
-
       var privBtn = document.getElementById('open-privacy-btn');
-      if (privBtn) privBtn.addEventListener('click', function () { openModal(privModal); });
-
-      document.querySelectorAll('[data-close-modal]').forEach(function (el) {
-        el.addEventListener('click', closeAllModals);
+      if (privBtn) privBtn.addEventListener('click', function () { if (privModal) privModal.classList.add('open'); });
+      document.querySelectorAll('[data-close-modal]').forEach(function (el) { el.addEventListener('click', closeAll); });
+      [dlModal, privModal].forEach(function (m) {
+        if (m) m.addEventListener('click', function (e) { if (e.target === m) closeAll(); });
       });
-      [dlModal, privModal].forEach(function (backdrop) {
-        if (!backdrop) return;
-        backdrop.addEventListener('click', function (e) {
-          if (e.target === backdrop) closeAllModals();
-        });
-      });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') closeAllModals();
-      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+      if (window.location.hash === '#privacy' && privModal) privModal.classList.add('open');
 
-      if (window.location.hash === '#privacy') {
-        openModal(privModal);
-      }
-
-      // Live release version badge lookup
       if (window.fetch) {
         fetch('https://api.github.com/repos/' + repo + '/releases/latest')
           .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (data) {
-            if (!data || !data.tag_name) return;
-            var assets = Array.isArray(data.assets) ? data.assets : [];
-            var apkAsset = assets.find(function (a) { return a.name === 'kanso-direct-universal-release.apk'; }) ||
-              assets.find(function (a) { return /\.apk$/i.test(a.name || ''); });
-            var verEl = document.getElementById('dl-version-label');
-            if (verEl && apkAsset && apkAsset.size) {
-              var mb = (apkAsset.size / (1024 * 1024)).toFixed(1) + ' MB';
-              verEl.textContent = data.tag_name + ' (' + mb + ')';
-            }
-            if (apkAsset && apkAsset.browser_download_url && modalApkBtn) {
-              modalApkBtn.href = apkAsset.browser_download_url;
-              if (qrBox) qrBox.innerHTML = QRGen.toSvg(apkAsset.browser_download_url);
+          .then(function (d) {
+            if (!d || !d.tag_name) return;
+            var a = (d.assets || []).find(function (x) { return x.name === 'kanso-direct-universal-release.apk'; }) ||
+              (d.assets || []).find(function (x) { return /\.apk$/i.test(x.name || ''); });
+            var verEl = document.getElementById('dl-ver');
+            if (verEl && a && a.size) verEl.textContent = d.tag_name + ' (' + (a.size / (1024 * 1024)).toFixed(1) + ' MB)';
+            if (a && a.browser_download_url && apkBtn) {
+              apkBtn.href = a.browser_download_url;
+              if (qrBox) qrBox.innerHTML = QRGen.toSvg(a.browser_download_url);
             }
           })
           .catch(function () {});
