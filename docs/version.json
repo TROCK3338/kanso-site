@@ -1,0 +1,7 @@
+{
+  "versionCode": 4,
+  "versionName": "1.1.1",
+  "apkUrl": "https://github.com/TROCK3338/kanso-site/releases/latest/download/kanso-direct-universal-release.apk",
+  "sha256": "88f89364c18c6e421ac38c3baa5f0486b299d1857221ba20b9dce1f0f7831700",
+  "notes": "In-app automatic update notifications, Settings Check for Updates button, and 1-tap SHA-256 verified installer."
+}
